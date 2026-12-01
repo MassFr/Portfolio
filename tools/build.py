@@ -7,7 +7,7 @@ IMG = "https://framerusercontent.com/images/"
 e = html.escape
 NAME = "Massimo Feltrin"
 EMAIL = os.environ.get("CONTACT_EMAIL", "contact@exemple.fr")  # défini au moment du build : CONTACT_EMAIL=... python3 tools/build.py
-OG_ID = "GvTGEuUInlKXX3cSd2HizRVD1w.png"
+OG_ID = "og-image.png"
 
 def _local(i):
     return (ROOT / "assets" / "img" / i).exists()
@@ -26,7 +26,8 @@ MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><pa
 
 def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", jsonld=None, robots="index,follow", typ="website"):
     url = f"{SITE}{path}"
-    og = og or absimg(OG_ID)
+    if not og or og.lower().endswith(".svg"):
+        og = absimg(OG_ID)  # les réseaux sociaux n'affichent pas les SVG
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f'''<!doctype html>
 <html lang="fr" data-theme="light">
@@ -40,7 +41,8 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181816" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="{{P}}assets/img/favicon.png" type="image/png">
+<link rel="icon" href="{{P}}assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="{{P}}assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{{P}}assets/img/apple-touch-icon.png">
 <meta property="og:type" content="{typ}">
 <meta property="og:site_name" content="{NAME} — Portfolio">
@@ -49,6 +51,8 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{e(og)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
