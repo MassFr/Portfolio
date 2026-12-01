@@ -31,8 +31,8 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
           if [ -z "$SITE_URL" ]; then
-            OWNER="${GITHUB_REPOSITORY%%/*}"; REPO="${GITHUB_REPOSITORY#*/}"
-            if [ "$REPO" = "$OWNER.github.io" ]; then export SITE_URL="https://$OWNER.github.io"; else export SITE_URL="https://$OWNER.github.io/$REPO"; fi
+            OWNER="$(echo "${GITHUB_REPOSITORY%%/*}" | tr A-Z a-z)"; REPO="${GITHUB_REPOSITORY#*/}"
+            if [ "$(echo "$REPO" | tr A-Z a-z)" = "$OWNER.github.io" ]; then export SITE_URL="https://$OWNER.github.io"; else export SITE_URL="https://$OWNER.github.io/$REPO"; fi
           fi
           python3 tools/build.py
       - name: Préparer le dossier publié

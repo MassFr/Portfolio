@@ -7,7 +7,7 @@ IMG = "https://framerusercontent.com/images/"
 e = html.escape
 NAME = "Massimo Feltrin"
 GA_ID = os.environ.get("GA_ID", "G-MGGE26ZT9S")  # Google Analytics 4 (même propriété que l'ancien site)
-EMAIL = os.environ.get("CONTACT_EMAIL", "contact@exemple.fr")  # défini au moment du build : CONTACT_EMAIL=... python3 tools/build.py
+EMAIL = os.environ.get("CONTACT_EMAIL") or "contact@exemple.fr"  # défini au moment du build : CONTACT_EMAIL=... python3 tools/build.py
 OG_ID = "og-image.png"
 
 def _local(i):
