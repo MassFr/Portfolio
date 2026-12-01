@@ -6,6 +6,7 @@ SITE = os.environ.get("SITE_URL", "https://massimofeltrin.github.io").rstrip("/"
 IMG = "https://framerusercontent.com/images/"
 e = html.escape
 NAME = "Massimo Feltrin"
+GA_ID = os.environ.get("GA_ID", "G-MGGE26ZT9S")  # Google Analytics 4 (même propriété que l'ancien site)
 EMAIL = os.environ.get("CONTACT_EMAIL", "contact@exemple.fr")  # défini au moment du build : CONTACT_EMAIL=... python3 tools/build.py
 OG_ID = "og-image.png"
 
@@ -28,6 +29,7 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
     url = f"{SITE}{path}"
     if not og or og.lower().endswith(".svg"):
         og = absimg(OG_ID)  # les réseaux sociaux n'affichent pas les SVG
+    ga = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID else ""
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f'''<!doctype html>
 <html lang="fr" data-theme="light">
@@ -64,6 +66,7 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 <link rel="stylesheet" href="{{P}}assets/css/style.css">
 <script>try{{var t=localStorage.getItem("bentofolio-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 {ld}
+{ga}
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
