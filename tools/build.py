@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Génère toutes les pages statiques. Usage : SITE_URL=https://exemple.fr python3 tools/build.py"""
+import os, json, html, pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = os.environ.get("SITE_URL", "https://massimofeltrin.github.io").rstrip("/")
+IMG = "https://framerusercontent.com/images/"
+e = html.escape
+NAME = "Massimo Feltrin"
+EMAIL = os.environ.get("CONTACT_EMAIL", "contact@exemple.fr")  # défini au moment du build : CONTACT_EMAIL=... python3 tools/build.py
+OG_ID = "GvTGEuUInlKXX3cSd2HizRVD1w.png"
+
+def _local(i):
+    return (ROOT / "assets" / "img" / i).exists()
+
+def img(i):
+    """Chemin relatif vers l'image locale si elle a été téléchargée (tools/fetch_images.py), sinon l'URL d'origine."""
+    if i.startswith("http") or i.startswith("/"):
+        return i
+    return "{P}assets/img/" + i if _local(i) else IMG + i
+
+def absimg(i):
+    return f"{SITE}/assets/img/{i}" if _local(i) else IMG + i
+
+SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#FF4D4D"/>' + "".join(f'<line x1="12" y1="1.8" x2="12" y2="4.2" stroke="#FF4D4D" stroke-width="2" stroke-linecap="round" transform="rotate({i*45} 12 12)"/>' for i in range(8)) + '</svg>'
+MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="#F1F1EC"/></svg>'
+
+def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", jsonld=None, robots="index,follow", typ="website"):
+    url = f"{SITE}{path}"
+    og = og or absimg(OG_ID)
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    return f'''<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="{robots}, max-image-preview:large">
+<meta name="author" content="{NAME}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181816" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="{{P}}assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{{P}}assets/img/apple-touch-icon.png">
+<meta property="og:type" content="{typ}">
+<meta property="og:site_name" content="{NAME} — Portfolio">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{e(og)}">
+<meta property="og:image:alt" content="{e(og_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{e(og)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="{{P}}assets/css/style.css">
+<script>try{{var t=localStorage.getItem("bentofolio-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+{ld}
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+'''
+
+def nav(cur=""):
+    links = [("Projets", "{P}projets/", "projets"), ("Parcours", "{H}#parcours", ""), ("Certifications", "{H}#certifications", "")]
+    a = "".join(f'<a href="{h}"{" aria-current=\"page\"" if c and c==cur else ""}>{t}</a>' for t, h, c in links)
+    m = "".join(f'<a href="{h}">{t}</a>' for t, h, c in links) + '<a class="cta" href="{H}#contact">Me contacter</a>'
+    return f'''<header class="nav-wrap"><nav class="nav" aria-label="Navigation principale">
+<a class="brand" href="{{H}}">Massimo Feltrin<i aria-hidden="true"></i></a>
+<div class="nav-right">
+<div class="nav-links">{a}</div>
+<button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Passer en mode sombre" data-theme-toggle><span class="star" style="left:14px;top:10px;width:2px;height:2px"></span><span class="star" style="left:22px;top:22px;width:1.5px;height:1.5px"></span><span class="star" style="left:10px;top:26px;width:1px;height:1px"></span><span class="knob">{SUN}{MOON}</span></button>
+<a class="cta-nav" href="{{H}}#contact">Me contacter</a>
+<button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+<div class="menu" id="menu">{m}</div>
+</nav></header>
+'''
+
+FOOT = '''<footer class="foot muted-s" style="max-width:1180px;margin:0 auto 32px;padding:0 28px"><span>© 2026 Massimo Feltrin</span><a href="#top" class="btn-txt" style="color:var(--ink)">Haut de page ↑</a></footer>
+<script src="{P}assets/js/main.js" defer></script>
+</body>
+</html>
+'''
+
+def finish(s, depth):
+    P = "../" * depth
+    H = P or "./"
+    return s.replace("{P}", P).replace("{H}", H).replace("{EMAIL}", EMAIL)
+
+def write(path, content):
+    f = ROOT / path.strip("/") / "index.html" if path != "/" else ROOT / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(content, encoding="utf-8")
+
+def marquee(items, rev=False, dur=40):
+    g = lambda hidden: f'<div class="marq-group"{" aria-hidden=\"true\"" if hidden else ""}>' + "".join(f'<span class="chip">{e(i)}</span>' for i in items) + "</div>"
+    return f'<div class="marq{" rev" if rev else ""}" style="--dur:{dur}s"><div class="marq-track">{g(False)}{g(True)}</div></div>'
+
+def title_words(parts):
+    return "".join(f"<em>{e(t)}</em>" if a else f"<span>{e(t)}</span>" for t, a in parts)
+
+PROJECTS_HOME = [
+ ("solymea", "rJ982O9XKn2qaU4NafuPjJanWGk.jpg", "Cartes de visite Solymea Jewelry sur fond terracotta", "Solymea", "Marque de bijoux et boutique Shopify"),
+ ("coupe-na", "spqhnyzdMezrzv2QEo7vVvXBM.jpg", "Affiche « Champions 2026 » de la Coupe Nouvelle-Aquitaine", "Coupe Nouvelle-Aquitaine", "Communication sportive · concept"),
+ ("fiches-revision", "a4LyN7KyJ96AZscAtWZKJjRt0VU.png", "Les quatre fiches de révision (maths, chimie, biologie, géologie) présentées comme des cartes d’interface", "Fiches de révision", "4 fiches de révision interactives · personnel"),
+]
+JOBS = [("2025 — 2026","Site e-commerce et stratégie digitale","Solymea","E-commerce"),("2025","Chargé de marketing","ThinkDeep AI","IA"),("2022 — 2023","Chargé de communication","TotalEnergies","Industrie"),("2021 — 2022","Responsable digital e-commerce","Intermarché","Retail"),("2019 — 2020","Chargé de communication","Gérontopôle / Iprade","Recherche"),("2018 — 2019","Site web, SEO et catalogue produit","Hospimedi / Coveto","Web")]
+CERTS = [("CS50’s Computer Science for Business","Novembre 2026 · Harvard University"),("NVIDIA Technologies Curriculum 2025","Octobre 2025 · technologies NVIDIA et applications au marketing et à l’IA."),("NVIDIA Marketing Guidelines 2025","Octobre 2025 · standards et bonnes pratiques marketing."),("Marketing Expert certifié (Google)","Mai 2024 · mesure et performance des campagnes ; cours Google Analytics avancé, fév. 2024."),("Langues","Français natif · Anglais C1 · Espagnol A2")]
+
+def proj_card(slug, cover, alt, title, sub, depth_prefix="{P}"):
+    return f'''<a class="proj reveal" href="{depth_prefix}work/{slug}/"><img class="cover" src="{img(cover)}" alt="{e(alt)}" width="1000" height="704" loading="lazy" decoding="async"><div class="meta"><div><h3>{e(title)}</h3><p class="muted-l">{e(sub)}</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>'''
+
+CONTACT = '''<section class="contact" id="contact" aria-labelledby="t-contact"><div><span class="mono">Contact</span><h2 class="contact-title" id="t-contact">Parlons de votre <em>prochain projet ?</em></h2></div>
+<div class="right"><p class="ondark">Un poste, une mission, un sujet compliqué à expliquer : écrivez-moi, je réponds vite.</p><div class="pillmail"><span>{EMAIL}</span><a href="mailto:{EMAIL}">M’écrire</a></div><a class="li" href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">Me retrouver sur LinkedIn ↗</a></div></section>'''
+
+CV_EN_FILE = "assets/cv/CV-Massimo-Feltrin-EN.pdf"
+
+def cv_en():
+    """Bouton CV (EN) : affiché seulement si le PDF est présent dans assets/cv/."""
+    if not (ROOT / CV_EN_FILE).exists():
+        return ""
+    return '<a href="{P}' + CV_EN_FILE + '" target="_blank" rel="noopener">CV (EN) <span aria-hidden="true">↗</span></a>'
+
+def home():
+    title = "Massimo Feltrin — Chargé de communication et marketing"
+    desc = "Portfolio de Massimo Feltrin : communication, marketing digital, web et vidéo. Projets Solymea, Intermarché, TotalEnergies, ThinkDeep AI."
+    ld = {"@context":"https://schema.org","@graph":[
+      {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Massimo Feltrin – Portfolio","inLanguage":"fr-FR"},
+      {"@type":"Person","@id":SITE+"/#person","name":NAME,"url":SITE+"/","jobTitle":"Chargé de communication et marketing","image":absimg("sUqF4yxP3qoC7gc05fTXUhx6Q.jpg"),"address":{"@type":"PostalAddress","addressLocality":"Pau","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/in/massimo-feltrin"],"knowsAbout":["Communication digitale","Marketing digital","SEO","Google Analytics","Communication interne"]}]}
+    s = head(title, desc, "/", jsonld=ld)
+    s += '<div id="top"></div>' + nav("")
+    cards = "".join(proj_card(*p) for p in PROJECTS_HOME)
+    cards += '''<a class="proj reveal" href="{P}projets/"><svg class="cover" viewBox="0 0 400 352" role="img" aria-label="Illustration : grille de projets" style="background:linear-gradient(135deg,#FF6B6B,#FF4D4D)"><g fill="#fff">'''
+    for r in range(3):
+        for c in range(4):
+            cards += f'<rect x="{66+c*66}" y="{70+r*66}" width="52" height="52" rx="10" opacity="{0.35 if (r+c)%2==0 else 0.9}"/>'
+    cards += '''</g></svg><div class="meta"><div><h3>Voir tous mes projets</h3></div><span class="arrow" aria-hidden="true">↗</span></div></a>'''
+    jobs = "".join(f'<div class="job"><span class="mono when">{w}</span><div class="what"><span class="ttl">{e(t)}</span><span class="muted-s">{e(o)}</span></div><span class="mono tag">{e(g)}</span></div>' for w,t,o,g in JOBS)
+    certs = "".join(f'<div class="cert reveal"><div><span class="ttl">{e(t)}</span><span class="muted-s">{e(d)}</span></div><span class="btn-txt" aria-hidden="true">→</span></div>' for t,d in CERTS)
+    s += f'''<main id="contenu">
+<h1 class="sr-only">Massimo Feltrin, chargé de communication et marketing digital</h1>
+<section class="hero" aria-label="Présentation">
+<div class="row stack-m">
+<div class="card intro">
+<div class="intro-top"><img class="portrait" src="{img('sUqF4yxP3qoC7gc05fTXUhx6Q.jpg')}" alt="Portrait de Massimo Feltrin" width="240" height="240"><span class="status"><i aria-hidden="true"></i>Ouvert aux opportunités</span></div>
+<p class="hero-title serif" style="font-size:70px;line-height:1;letter-spacing:-.02em" aria-hidden="true">Massimo Feltrin.</p>
+<div class="bar" aria-hidden="true"></div>
+<p class="lead muted-l" style="color:var(--muted);font-size:17px;line-height:1.5">Je fais de la communication et du marketing digital. Plutôt éclectique, je trouve vite mes marques quelque soit le sujet. Passionné de foot et de jeux vidéo, je suis aussi de près la tech et l’IA.</p>
+<div class="btns"><a class="btn primary" href="{{P}}projets/">Voir mes projets</a><a class="btn ghost" href="#parcours">Mon parcours ↓</a></div>
+</div>
+<div class="side">
+<div class="card clock-card"><div class="top"><span class="mono">Basé à</span><span class="mono">UTC+1</span></div>
+<div class="clock" data-clock data-tz="Europe/Paris" role="img" aria-label="Heure locale">
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--dial)" stroke="var(--dial-line)"/>{"".join(f'<line x1="32" y1="5" x2="32" y2="{10 if i%3==0 else 8}" stroke="var(--ink)" stroke-opacity="{0.7 if i%3==0 else 0.3}" stroke-width="1.5" stroke-linecap="round" transform="rotate({i*30} 32 32)"/>' for i in range(12))}
+<line class="h" x1="32" y1="32" x2="32" y2="18" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><line class="m" x1="32" y1="32" x2="32" y2="11" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><line class="s" x1="32" y1="32" x2="32" y2="9" stroke="#FF4D4D" stroke-width="1.2" stroke-linecap="round"/><circle cx="32" cy="32" r="2.5" fill="#FF4D4D"/></svg>
+<div><b>09:30</b><small>Pau, France · mobile en Nouvelle-Aquitaine</small></div></div></div>
+<div class="stats"><div class="card stat"><span class="mono">Expérience</span><b>4 ans</b><span class="muted-l">Chargé de communication/marketing</span></div><div class="card stat"><span class="mono">Domaines</span><b>6</b><span class="muted-l">secteurs : e-commerce, IA, industrie, retail, recherche, web</span></div></div>
+</div></div>
+<div class="row stack-m">
+<div class="card now"><span class="mono">Actuellement</span><p class="h3"><span>Création</span><span>d’un</span><em>site</em><span>pour</span><em>valoriser</em><span>des</span><span>projets</span><span>industriels</span><span>et</span><span>leurs</span><em>résultats</em></p>
+<div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between" class="muted-s"><span>En cours · Projet personnel</span><span>90 %</span></div><div class="progress" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement du projet"><i></i></div></div></div>
+<div class="card findme"><span class="mono">Me trouver</span><div class="links"><a href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:{EMAIL}">E-mail <span aria-hidden="true">↗</span></a><a href="https://drive.google.com/uc?export=download&id=1weEzu6NZEarIPD7Pm4UT8WUWdmF8MFaT" target="_blank" rel="noopener">CV (FR) <span aria-hidden="true">↗</span></a>{cv_en()}</div></div>
+</div>
+<div class="card tools"><h2 class="mono">Outils &amp; compétences</h2>{marquee(["Communication digitale","Marketing digital","SEO","Google Analytics","LinkedIn Campaigns","Mailchimp","UX/UI","Shopify"],False,36)}{marquee(["WordPress","Premiere Pro","Photoshop","Illustrator","Agents IA","n8n","Zapier","Claude"],True,30)}</div>
+</section>
+<section class="section" id="projets" aria-labelledby="t-projets"><div class="head"><h2 class="h2" id="t-projets">{title_words([("Projets",0),("récents",1)])}</h2><span class="mono">2021 – 2026</span></div><div class="grid2">{cards}</div></section>
+<section class="section" id="parcours" aria-labelledby="t-parcours"><div class="head"><h2 class="h2" id="t-parcours">{title_words([("Mon parcours",0),("pro",1)])}</h2><span class="mono">Expérience</span></div><div class="card jobs">{jobs}</div></section>
+<section class="section" id="certifications" aria-labelledby="t-certs"><div class="head"><h2 class="h2" id="t-certs">{title_words([("Certifications &",0),("langues",1)]).replace("&amp;","&amp;")}</h2><span class="mono">À jour 2026</span></div><div class="card certs">{certs}</div></section>
+{CONTACT}
+</main>
+'''
+    s += FOOT
+    write("/", finish(s, 0))
+
+
+sys_path = str(ROOT / "tools"); import sys; sys.path.insert(0, sys_path)
+from data_c import A, LIST, ORDER, SHORT
+
+def cover_alt(slug):
+    return A[slug]["cover"]
+
+def ld_breadcrumb(items):
+    return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":SITE+u} for i,(n,u) in enumerate(items)]}
+
+def project_page(slug):
+    d = A[slug]
+    path = f"/work/{slug}/"
+    cov, cov_alt = d["cover"]
+    title = d["title"] + " | Massimo Feltrin"
+    ld = {"@context":"https://schema.org","@graph":[
+      {"@type":"CreativeWork","@id":SITE+path+"#work","name":d["title"],"description":d["desc"],"url":SITE+path,"image":absimg(cov),"inLanguage":"fr-FR","author":{"@type":"Person","name":NAME,"url":SITE+"/"},"mainEntityOfPage":SITE+path},
+      ld_breadcrumb([("Accueil","/"),("Projets","/projets/"),(d["title"].split(" — ")[0],path)])]}
+    s = head(title, d["desc"], path, og=absimg(cov), og_alt=cov_alt, jsonld=ld, typ="article")
+    s += '<div id="top"></div>' + nav("projets")
+    meta = "".join(f'<div><span class="mono">{e(k)}</span><span>{e(v)}</span></div>' for k, v in d["meta"])
+    ctx_t, ctx_p = d["ctx"]
+    steps_t, steps = d["steps"]
+    st = "".join(f'<div class="step reveal"><span class="mono">Étape 0{i+1}</span><h3>{e(t)}</h3><p class="muted-l">{e(x)}</p></div>' for i, (t, x) in enumerate(steps))
+    shots = d.get("shots") or []
+    sh = ""
+    if shots:
+        sh = '<section class="pp-sec" aria-labelledby="s3"><span class="mono">03 — Aperçus</span><h2 class="sr-only" id="s3">Aperçus du projet</h2><div class="shots n%d">' % len(shots) + "".join(f'<figure class="reveal"><img src="{img(i)}" alt="{e(a)}" loading="lazy" decoding="async"></figure>' for i, a in shots) + "</div></section>"
+    if d.get("video"):
+        vurl, vlabel = d["video"]
+        sh += f'<section class="pp-sec" aria-labelledby="s3v"><span class="mono">Reel Instagram</span><h2 class="sr-only" id="s3v">{e(vlabel)}</h2><div class="reel reveal"><video controls preload="none" playsinline aria-label="{e(vlabel)}" src="{e(vurl)}"></video></div></section>'
+    if d.get("downloads"):
+        cards = "".join(f'<a class="dl reveal" href="{e(u)}" target="_blank" rel="noopener"><i style="background:{c}" aria-hidden="true"></i><span class="mono">{e(sub)}</span><b>{e(t)}</b><span class="go" aria-hidden="true">Ouvrir la fiche ↗</span></a>' for t, sub, c, u in d["downloads"])
+        sh += f'<section class="pp-sec" aria-labelledby="s3"><span class="mono">03 — Les fiches à télécharger</span><h2 class="sr-only" id="s3">Les quatre fiches</h2><div class="dls">{cards}</div></section>'
+    res_t, res = d["res"]
+    stats = "".join(f'<div class="card rstat reveal"><b>{e(n)}</b><span class="muted-l">{e(l)}</span></div>' for n, l in res)
+    quote = '<div class="card quote reveal"><p class="serif">Comprendre le sujet, identifier le public, trouver le bon format.</p><span class="mono">Ma méthode</span></div>' if d["quote"] else ""
+    nx = d["nxt"]
+    s += f'''<main id="contenu" class="pp">
+<header class="pp-head">
+<a class="back" href="{{P}}projets/">← Tous les projets</a>
+<span class="mono">Étude de cas · {e(d["kicker"])}</span>
+<h1 class="pp-title">{e(d["title"])}</h1>
+<p class="pp-lead muted-l">{e(d["lead"])}</p>
+<img class="pp-cover" src="{img(cov)}" alt="{e(cov_alt)}" width="1200" height="750" fetchpriority="high" decoding="async">
+<div class="pp-meta card">{meta}</div>
+</header>
+<section class="pp-sec two" aria-labelledby="s1"><div><span class="mono">01 — Contexte</span><h2 class="h2s" id="s1">{e(ctx_t)}</h2></div><div class="art">{"".join(f"<p>{e(x)}</p>" for x in ctx_p)}</div></section>
+<section class="pp-sec" aria-labelledby="s2"><span class="mono">02 — Approche</span><h2 class="h2s" id="s2">{e(steps_t)}</h2><div class="steps">{st}</div></section>
+{sh}
+<section class="pp-sec" aria-labelledby="s4"><span class="mono">04 — Résultat</span><h2 class="h2s" id="s4">{e(res_t)}</h2><div class="rstats">{stats}</div>{quote}</section>
+<a class="next reveal" href="{{P}}work/{nx}/"><div><span class="mono">Projet suivant</span><h3 class="h3">{e(SHORT[nx])}</h3></div><span class="arrow" aria-hidden="true">→</span></a>
+<footer class="pp-foot muted-s"><span>© 2026 Massimo Feltrin</span><a href="{{H}}">← Retour à l’accueil</a></footer>
+{CONTACT}
+</main>
+<script src="{{P}}assets/js/main.js" defer></script>
+</body>
+</html>
+'''
+    write(path, finish(s, 2))
+
+def projets():
+    path = "/projets/"
+    title = "Tous mes projets : communication, marketing, identité visuelle | Massimo Feltrin"
+    desc = "Tous les projets de Massimo Feltrin : communication, marketing digital, sites web, identité visuelle, rédaction et projets personnels, de 2016 à 2026."
+    allp = [("intermarche","QwFoJ7Sjq3b6Kxv3dQQD7lPQQs.svg","Illustration d’un post Facebook avec vidéo et graphique en hausse","Intermarché","Contenus web et communauté · 2021","com"),
+            ("totalenergies","4eNAw3FyWpAeQrNCGbz1Dw3vI2M.svg","Illustration d’une usine et d’une éolienne avec une bulle de message","TotalEnergies","Communication de projets techniques · 2022","com red"),
+            ("thinkdeep","m2hWiybWyql1e8FPLbvdsioHKE.svg","Illustration d’un réseau de points autour d’une puce « AI »","ThinkDeep AI","Marketing et IA souveraine · 2025","com red")] + list(LIST)
+    cards = "".join(f'<div class="pc" data-cat="{c}">{proj_card(sl, cv, al, t, sb)}</div>' for sl, cv, al, t, sb, c in allp)
+    chips = "".join(f'<button type="button" class="fchip{" on" if k=="all" else ""}" data-f="{k}" aria-pressed="{"true" if k=="all" else "false"}">{t}</button>' for k, t in [("all","Tous"),("web","Sites web &amp; UX/UI"),("red","Rédaction"),("id","Identité &amp; graphisme"),("com","Communication &amp; marketing")])
+    ld = {"@context":"https://schema.org","@graph":[
+      {"@type":"CollectionPage","@id":SITE+path+"#page","name":"Tous mes projets","url":SITE+path,"description":desc,"inLanguage":"fr-FR","isPartOf":{"@id":SITE+"/#website"}},
+      ld_breadcrumb([("Accueil","/"),("Projets","/projets/")]),
+      {"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}/work/{p[0]}/","name":p[3]} for i,p in enumerate(allp)]}]}
+    s = head(title, desc, path, jsonld=ld)
+    s += '<div id="top"></div>' + nav("projets")
+    s += f'''<main id="contenu">
+<section class="section" aria-labelledby="t-all"><div class="head"><h1 class="h2 big" id="t-all"><span>Tous mes</span><em>projets</em></h1><span class="mono">2021 – 2026</span></div>
+<p class="sr-only">Communication, marketing, identité visuelle, sites web et projets personnels.</p>
+<div class="filters" role="group" aria-label="Filtrer par catégorie">{chips}</div>
+<div class="grid2" id="grid">{cards}</div></section>
+{CONTACT}
+</main>
+<script src="{{P}}assets/js/main.js" defer></script>
+</body>
+</html>
+'''
+    write(path, finish(s, 1))
+
+def not_found():
+    s = head("Page introuvable | Massimo Feltrin", "Cette page n’existe pas.", "/404.html", robots="noindex,follow")
+    s += nav("") + '''<main id="contenu" style="min-height:60vh;justify-content:center;align-items:flex-start"><p class="mono">Erreur 404</p><h1 class="h2 big"><span>Page</span><em>introuvable</em></h1><p class="muted-l">Le lien est peut-être ancien. Retournez à l’accueil ou parcourez les projets.</p><div class="btns"><a class="btn primary" href="{H}">Accueil</a><a class="btn ghost" href="{P}projets/">Voir les projets</a></div></main><script src="{P}assets/js/main.js" defer></script></body></html>'''
+    # chemins absolus : la 404 peut être servie depuis n'importe quelle URL
+    s = s.replace("{P}", "/").replace("{H}", "/")
+    (ROOT / "404.html").write_text(s, encoding="utf-8")
+
+def seo_files():
+    urls = [("/", "1.0")] + [("/projets/", "0.9")] + [(f"/work/{x}/", "0.8") for x in ORDER]
+    today = __import__("datetime").date.today().isoformat()
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>\n" for u, p in urls) + "</urlset>\n"
+    (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+
+if __name__ == "__main__":
+    home(); projets(); [project_page(x) for x in ORDER]; not_found(); seo_files()
+    print("ok", SITE)

@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+from data_a import A, Q
+A["lunesse"] = dict(
+ kicker="Identité visuelle", title="Les Délices de Lunesse — logo et charte graphique d’une gamme artisanale",
+ lead="Un logo et une charte pour une gamme artisanale fabriquée dans les ateliers E.Leclerc.",
+ desc="Étude de cas Les Délices de Lunesse : création du logo et de la charte graphique d’une gamme artisanale E.Leclerc, déclinée en stickers.",
+ cover=("GqipyoMwXkDN4D02d33RXVBohko.jpg","Stickers ronds Les Délices de Lunesse, logo toque de chef sur fond coloré"),
+ meta=[("Rôle","Création du logo et de la charte graphique"),("Client","E.Leclerc — Les Délices de Lunesse"),("Outil","Illustrator"),("Public","Clients de la gamme artisanale")],
+ ctx=("Donner une identité à une gamme maison",["« Les Délices de Lunesse » est une gamme artisanale fabriquée dans les ateliers E.Leclerc. Elle devait avoir sa propre identité.","L’idée : montrer le savoir-faire et la qualité locale, sans s’éloigner de l’identité du groupe."]),
+ steps=("Une identité simple, inspirée de la boulangerie",[("Logo","J’ai dessiné un logo inspiré de la boulangerie-pâtisserie traditionnelle."),("Charte graphique","J’ai créé une charte graphique sobre, avec des variantes de couleurs et de motifs."),("Déclinaisons","J’ai testé l’identité sur des stickers ronds en vert, rouge, jaune et bleu.")]),
+ shots=[("Usbvg9GTbNUJra3np67LB9OScM.jpg","Déclinaison de la charte graphique Les Délices de Lunesse : stickers verts"),("KPc1xoVfvGuLsQXVWdZYzUjqwM.jpg","Déclinaison de la charte graphique Les Délices de Lunesse : stickers rouges"),("xDZjyupZVh45dMWN5OdfaqAVCEo.jpg","Autre déclinaison de la charte graphique Les Délices de Lunesse")],
+ res=("L’identité complète",[("1","logo"),("1","charte graphique"),("4","déclinaisons de couleur")]),
+ quote=False, nxt="jaufertie")
+A["volcom"] = dict(
+ kicker="Projet personnel · exploration graphique", title="Univers Volcom — exploration typographique et lumineuse",
+ lead="Des créations personnelles autour de Volcom, entre skate, surf et design alternatif.",
+ desc="Projet personnel : exploration typographique et lumineuse autour de l’univers Volcom, réalisée sous Photoshop.",
+ cover=("sNpPak7HNDbRQ2am3WEOmx2yY.jpg","Création typographique Volcom en dégradé lumineux sur fond sombre"),
+ meta=[("Rôle","Création graphique"),("Client","Projet personnel"),("Outil","Photoshop"),("Public","Passionnés de skate et de surf")],
+ ctx=("Retrouver l’énergie de la marque",["J’ai expérimenté avec la typographie, les couleurs et la lumière.","Je voulais retrouver le côté brut et rebelle de Volcom."]),
+ steps=("Typo, couleur, lumière",[("Typographie","Des déformations et des dégradés lumineux autour du logo."),("Couleur","Des couleurs vives sur des fonds sombres."),("Lumière","Des halos et des reflets autour du symbole.")]),
+ shots=[("sNpPak7HNDbRQ2am3WEOmx2yY.jpg","Variation du logo Volcom avec halo coloré"),("eftt6MeE2oVowK7eCMhE3bwjIE.jpg","Collage « We were born to chase » et visuel Volcom")],
+ res=("Les créations",[("2","visuels principaux"),("1","outil : Photoshop"),("3","axes : typographie, couleur, lumière")]),
+ quote=False, nxt="fiches-revision")
+A["fiches-revision"] = dict(
+ kicker="Projet personnel · fiches de révision", title="Fiches de révision — Maths, chimie, biologie et géologie",
+ lead="Quatre fiches interactives pour réviser certains chapitres du DAEU B : un parcours, des cartes mémoire, des mini-jeux et un quiz final.",
+ desc="Projet personnel : quatre fiches de révision interactives (maths, chimie, biologie, géologie) pour le DAEU B, en HTML, CSS et JavaScript.",
+ cover=("a4LyN7KyJ96AZscAtWZKJjRt0VU.png","Les quatre fiches de révision (maths, chimie, biologie, géologie) présentées comme des cartes d’interface"),
+ meta=[("Rôle","Conception pédagogique et mise en page"),("Client","Projet personnel"),("Outil","HTML, CSS, JavaScript"),("Public","Candidats au DAEU B")],
+ ctx=("Réviser sans subir un cours de plus",["Un cours de maths, de chimie, de biologie ou de géologie se relit vite et se retient mal. Je voulais des fiches qui obligent à répondre, pour réviser les chapitres qui m’ont paru les plus utiles.","Chaque fiche couvre seulement quelques chapitres du programme, pas la matière entière. Elle garde l’essentiel de chaque notion et le fait manipuler tout de suite. Elle s’ouvre dans un navigateur, sans compte ni installation, et s’imprime si on préfère le papier."]),
+ steps=("Comprendre, retenir, s’entraîner",[("Découper le programme","Chaque fiche reprend un groupe de chapitres sous forme de parcours de 8 à 10 étapes : une notion, une carte d’identité, un réflexe à retenir."),("Faire retenir","Des cartes mémoire à chaque étape et un petit jeu pour appliquer : équilibrer une réaction, lire un angle, transcrire un gène, lire une coupe sous les Andes."),("Mesurer la progression","Une barre de progression suit les activités tentées, et un quiz final clôt la fiche.")]),
+ shots=[],
+ downloads=[("Mathématiques","Fiche 01 · DAEU B","#D9D9D9","https://friendly-starship-971401.netlify.app/maths.html"),("Chimie","Fiche 01 · DAEU B","#FF4D4D","https://friendly-starship-971401.netlify.app/chimie.html"),("Du vivant à la protéine","Fiche 1–2 bis · DAEU B","#4DFFBC","https://friendly-starship-971401.netlify.app/biologie.html"),("Géodynamique interne","Fiche 01 · DAEU B","#898989","https://friendly-starship-971401.netlify.app/geologie.html")],
+ res=("Les fiches en chiffres",[("4","fiches : maths, chimie, biologie, géologie"),("30","activités par fiche de maths et de chimie (28 en géologie), mini-jeux et questions"),("8–10","étapes par fiche, chacune avec ses cartes mémoire")]),
+ quote=False, nxt="intermarche")
+A["tan"] = dict(
+ kicker="Projet personnel · maquettes mobile", title="Application TAN (Nantes) — maquettes d’une appli de transport plus claire",
+ lead="Des maquettes d’une application TAN plus moderne : un accueil simple et un trajet lisible.",
+ desc="Projet personnel : maquettes mobile d’une application TAN (Nantes) plus claire, avec un accueil simple et un trajet lisible, réalisées sous Adobe XD.",
+ cover=("qSfXv23PHmETn6kE65TIDV829U.png","Maquettes de l’application TAN avec ticket numérique"),
+ meta=[("Rôle","Conception des maquettes"),("Client","Projet personnel (concept)"),("Outil","Adobe XD"),("Public","Voyageurs du réseau de transports de Nantes")],
+ ctx=("Rendre l’application plus claire",["Mon idée : rendre l’application plus simple à utiliser au quotidien.","Je voulais des maquettes simples, pour un usage de tous les jours, en gardant l’identité de la TAN."]),
+ steps=("Deux écrans refaits",[("Accueil","L’accueil, où l’on choisit son départ et son arrivée."),("Trajet","Le trajet, avec les prochains passages et le nombre d’arrêts."),("Identité","J’ai gardé les couleurs, le logo et le ton de la TAN.")]),
+ shots=[("MvWtNn3M79zIDXMOKSNJdGYHo.png","Écran d’accueil de l’application TAN : choix du départ et de l’arrivée"),("YeRa8fkptI4Mx7mkFHqQNPqparg.png","Écran « Mon trajet » de l’application TAN : prochains passages et nombre d’arrêts")],
+ res=("Des maquettes pour tous les jours",[("2","écrans retravaillés"),("1","trajet lisible"),("1","identité TAN conservée")]),
+ quote=False, nxt="volcom")
+A["urban-revolution"] = dict(
+ kicker="Projet personnel · affiche · 2024", title="Urban Revolution — affiche d’un festival hip-hop fictif",
+ lead="Une affiche colorée pour un festival hip-hop imaginaire à La Teste-de-Buch.",
+ desc="Projet personnel : affiche colorée d’un festival hip-hop imaginaire à La Teste-de-Buch, illustrée sous Illustrator.",
+ cover=("X0GhnZeOTOhtuuBkMx8MdaDVrYY.jpg","Affiche du festival Urban Revolution à La Teste-de-Buch : un DJ au centre d’un vinyle orange"),
+ meta=[("Rôle","Conception et illustration"),("Client","Projet personnel (fictif)"),("Outil","Illustrator"),("Public","Jeunes et amateurs de culture urbaine")],
+ ctx=("Faire une affiche qui bouge",["L’affiche mélange musique, danse et street art.","Je voulais une identité festive et énergique, à l’image de la culture hip-hop."]),
+ steps=("Des couleurs vives, beaucoup de mouvement",[("Univers","Je suis parti de la culture urbaine."),("Illustration","Au centre, un DJ sur un vinyle, entouré de formes et de couleurs vives."),("Informations","L’affiche annonce les dates (8 au 12 mai 2024), les lieux de La Teste-de-Buch et le logo du festival.")]),
+ shots=[("X0GhnZeOTOhtuuBkMx8MdaDVrYY.jpg","Affiche du festival Urban Revolution, détail des illustrations")],
+ res=("L’affiche",[("1","affiche"),("4","lieux annoncés"),("5","jours de festival (8-12 mai 2024)")]),
+ quote=False, nxt="tan")

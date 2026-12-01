@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://massimofeltrin.github.io/sitemap.xml
