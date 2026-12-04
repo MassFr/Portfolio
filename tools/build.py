@@ -76,7 +76,7 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 '''
 
 def nav(cur=""):
-    links = [("Projets", "{P}projets/", "projets"), ("Parcours", "{H}#parcours", ""), ("Certifications", "{H}#certifications", "")]
+    links = [("Projets", "{P}projets/", "projets"), ("Parcours", "{H}#parcours", ""), ("Diplômes", "{H}#diplomes", ""), ("Certifications", "{H}#certifications", "")]
     a = "".join(f'<a href="{h}"{" aria-current=\"page\"" if c and c==cur else ""}>{t}</a>' for t, h, c in links)
     m = "".join(f'<a href="{h}">{t}</a>' for t, h, c in links) + '<a class="cta" href="{H}#contact">Me contacter</a>'
     return f'''<header class="nav-wrap"><nav class="nav" aria-label="Navigation principale">
@@ -119,6 +119,7 @@ PROJECTS_HOME = [
  ("coupe-na", "spqhnyzdMezrzv2QEo7vVvXBM.jpg", "Affiche « Champions 2026 » de la Coupe Nouvelle-Aquitaine", "Coupe Nouvelle-Aquitaine", "Communication sportive · concept"),
  ("fiches-revision", "a4LyN7KyJ96AZscAtWZKJjRt0VU.png", "Les quatre fiches de révision (maths, chimie, biologie, géologie) présentées comme des cartes d’interface", "Fiches de révision", "4 fiches de révision interactives · personnel"),
 ]
+DIPLOMES = [("2019-2020","Master 2 Stratégie d’innovation et communication","ENC Nantes","Titre de manager de projets innovants"),("2018-2019","Master 1 Management de projets de communication","ENC Nantes","Titre de chargé de développement commercial et marketing"),("2017-2018","Bachelor Marketing digital et réseaux sociaux","ISEFAC Nantes","Titre de chargé de communication 360°"),("2015-2017","DUT Métiers du multimédia et de l’internet","IUT Angoulême","")]
 JOBS = [("2025-2026","Site e-commerce et stratégie digitale","Solymea","E-commerce"),("2025","Chargé de marketing","ThinkDeep AI","IA"),("2022-2023","Chargé de communication","TotalEnergies","Industrie"),("2021-2022","Responsable digital e-commerce","Intermarché","Retail"),("2019-2020","Chargé de communication","Gérontopôle / Iprade","Recherche"),("2018-2019","Site web, SEO et catalogue produit","Hospimedi / Coveto","Web")]
 CERTS = [("CS50’s Computer Science for Business","Novembre 2026 · Harvard University"),("NVIDIA Technologies Curriculum 2025","Octobre 2025 · technologies NVIDIA et applications au marketing et à l’IA."),("NVIDIA Marketing Guidelines 2025","Octobre 2025 · standards et bonnes pratiques marketing."),("Marketing Expert certifié (Google)","Mai 2024 · mesure et performance des campagnes ; cours Google Analytics avancé, fév. 2024."),("Langues","Français natif · Anglais C1 · Espagnol A2")]
 
@@ -150,6 +151,7 @@ def home():
         for c in range(4):
             cards += f'<rect x="{66+c*66}" y="{70+r*66}" width="52" height="52" rx="10" opacity="{0.35 if (r+c)%2==0 else 0.9}"/>'
     cards += '''</g></svg><div class="meta"><div><h3>Voir tous mes projets</h3></div><span class="arrow" aria-hidden="true">↗</span></div></a>'''
+    dips = "".join(f'<div class="card dip"><span class="mono">{w}</span><h3 class="dip-t">{e(t)}</h3><span class="muted-s">{e(o)}</span>' + (f'<span class="muted-s dip-n">{e(n)}</span>' if n else "") + '</div>' for w, t, o, n in DIPLOMES)
     jobs = "".join(f'<div class="job"><span class="mono when">{w}</span><div class="what"><span class="ttl">{e(t)}</span><span class="muted-s">{e(o)}</span></div><span class="mono tag">{e(g)}</span></div>' for w,t,o,g in JOBS)
     certs = "".join(f'<div class="cert reveal"><div><span class="ttl">{e(t)}</span><span class="muted-s">{e(d)}</span></div><span class="btn-txt" aria-hidden="true">→</span></div>' for t,d in CERTS)
     s += f'''<main id="contenu">
@@ -180,6 +182,7 @@ def home():
 </section>
 <section class="section" id="projets" aria-labelledby="t-projets"><div class="head"><h2 class="h2" id="t-projets">{title_words([("Projets",0),("récents",1)])}</h2><span class="mono">2021 – 2026</span></div><div class="grid2">{cards}</div></section>
 <section class="section" id="parcours" aria-labelledby="t-parcours"><div class="head"><h2 class="h2" id="t-parcours">{title_words([("Mon parcours",0),("pro",1)])}</h2><span class="mono">Expérience</span></div><div class="card jobs">{jobs}</div></section>
+<section class="section" id="diplomes" aria-labelledby="t-dip"><div class="head"><h2 class="h2" id="t-dip">{title_words([("Mes",0),("diplômes",1)])}</h2><span class="mono">Formation</span></div><div class="dgrid">{dips}</div></section>
 <section class="section" id="certifications" aria-labelledby="t-certs"><div class="head"><h2 class="h2" id="t-certs">{title_words([("Certifications &",0),("langues",1)]).replace("&amp;","&amp;")}</h2><span class="mono">À jour 2026</span></div><div class="card certs">{certs}</div></section>
 {CONTACT}
 </main>
