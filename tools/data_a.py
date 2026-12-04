@@ -3,7 +3,7 @@
 Q = True  # affiche la carte « Ma méthode »
 A = {}
 A["intermarche"] = dict(
- kicker="Contenus web et communauté · 2021", title="Intermarché — +608 % d’interactions sur la page Facebook d’un drive",
+ kicker="Contenus web et communauté · 2021", title="Intermarché : +608 % d’interactions sur la page Facebook d’un drive",
  lead="En deux mois, j’ai relancé la page du magasin avec de la vidéo et un ton local.",
  desc="Étude de cas Intermarché : en deux mois, +608 % d’interactions et 46 000 personnes touchées sur la page Facebook d’un drive grâce à la vidéo et un ton local.",
  cover=("QwFoJ7Sjq3b6Kxv3dQQD7lPQQs.svg","Illustration d’un post Facebook avec vidéo et graphique en hausse (+3 349 %)"),
@@ -14,7 +14,7 @@ A["intermarche"] = dict(
  res=("Les chiffres, du 30 septembre au 25 novembre 2021",[("46 000","personnes touchées (+235 %)"),("20 000+","interactions (+608 %)"),("+3 349 %","vues de vidéos de 3 s (38 900)")]),
  quote=Q, nxt="totalenergies")
 A["totalenergies"] = dict(
- kicker="Communication de projets techniques · 2022", title="TotalEnergies — expliquer des projets industriels à chaque public",
+ kicker="Communication de projets techniques · 2022", title="TotalEnergies : expliquer des projets industriels à chaque public",
  lead="Équipes en interne, partenaires à l’extérieur : j’adaptais le message, le support et le ton.",
  desc="Étude de cas TotalEnergies à Pau : communication interne et externe de projets industriels, événements jusqu’à 80 collaborateurs, articles, vidéos et catalogue.",
  cover=("4eNAw3FyWpAeQrNCGbz1Dw3vI2M.svg","Illustration d’une usine et d’une éolienne avec une bulle de message"),
@@ -25,7 +25,7 @@ A["totalenergies"] = dict(
  res=("Ce que j’ai produit",[("80","collaborateurs réunis aux événements (maximum)"),("1","catalogue complet des projets en cours"),("3","formats : événements, articles, vidéos")]),
  quote=Q, nxt="thinkdeep")
 A["thinkdeep"] = dict(
- kicker="Marketing et IA souveraine · 2025", title="ThinkDeep AI — faire connaître une offre d’IA souveraine auprès des entreprises",
+ kicker="Marketing et IA souveraine · 2025", title="ThinkDeep AI : faire connaître une offre d’IA souveraine auprès des entreprises",
  lead="En deux mois dans une startup bordelaise, j’ai pris en charge la marque, les contenus B2B et les campagnes LinkedIn et emailing.",
  desc="Étude de cas ThinkDeep AI à Bordeaux : stratégie marketing, contenus B2B, campagnes LinkedIn et emailing pour une offre d’IA souveraine.",
  cover=("m2hWiybWyql1e8FPLbvdsioHKE.svg","Illustration d’un réseau de points autour d’une puce « AI »"),
@@ -36,7 +36,7 @@ A["thinkdeep"] = dict(
  res=("Deux mois de mission",[("2","mois de mission"),("2","canaux de leads : emailing et LinkedIn"),("3","outils de suivi des performances")]),
  quote=Q, nxt="solymea")
 A["solymea"] = dict(
- kicker="Marque de bijoux et boutique Shopify · 2026", title="Solymea — lancer une marque de bijoux et sa boutique en ligne",
+ kicker="Marque de bijoux et boutique Shopify · 2026", title="Solymea : lancer une marque de bijoux et sa boutique en ligne",
  lead="J’ai monté la boutique Shopify, photographié et filmé les bijoux, et lancé la marque sur Instagram et TikTok.",
  desc="Étude de cas Solymea : boutique Shopify, rédaction SEO, shooting, vidéo et réseaux sociaux pour lancer une marque de bijoux en collections éphémères.",
  cover=("r4JmkX7vyynOMlKQkQHCL9KUlA.jpeg","Cartes de visite Solymea Jewelry sur fond terracotta"),

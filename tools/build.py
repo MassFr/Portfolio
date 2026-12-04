@@ -50,7 +50,7 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 <link rel="apple-touch-icon" href="{{P}}assets/img/apple-touch-icon.png">
 {fav_dark}
 <meta property="og:type" content="{typ}">
-<meta property="og:site_name" content="{NAME} — Portfolio">
+<meta property="og:site_name" content="{NAME}, portfolio">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -119,7 +119,7 @@ PROJECTS_HOME = [
  ("coupe-na", "spqhnyzdMezrzv2QEo7vVvXBM.jpg", "Affiche « Champions 2026 » de la Coupe Nouvelle-Aquitaine", "Coupe Nouvelle-Aquitaine", "Communication sportive · concept"),
  ("fiches-revision", "a4LyN7KyJ96AZscAtWZKJjRt0VU.png", "Les quatre fiches de révision (maths, chimie, biologie, géologie) présentées comme des cartes d’interface", "Fiches de révision", "4 fiches de révision interactives · personnel"),
 ]
-JOBS = [("2025 — 2026","Site e-commerce et stratégie digitale","Solymea","E-commerce"),("2025","Chargé de marketing","ThinkDeep AI","IA"),("2022 — 2023","Chargé de communication","TotalEnergies","Industrie"),("2021 — 2022","Responsable digital e-commerce","Intermarché","Retail"),("2019 — 2020","Chargé de communication","Gérontopôle / Iprade","Recherche"),("2018 — 2019","Site web, SEO et catalogue produit","Hospimedi / Coveto","Web")]
+JOBS = [("2025-2026","Site e-commerce et stratégie digitale","Solymea","E-commerce"),("2025","Chargé de marketing","ThinkDeep AI","IA"),("2022-2023","Chargé de communication","TotalEnergies","Industrie"),("2021-2022","Responsable digital e-commerce","Intermarché","Retail"),("2019-2020","Chargé de communication","Gérontopôle / Iprade","Recherche"),("2018-2019","Site web, SEO et catalogue produit","Hospimedi / Coveto","Web")]
 CERTS = [("CS50’s Computer Science for Business","Novembre 2026 · Harvard University"),("NVIDIA Technologies Curriculum 2025","Octobre 2025 · technologies NVIDIA et applications au marketing et à l’IA."),("NVIDIA Marketing Guidelines 2025","Octobre 2025 · standards et bonnes pratiques marketing."),("Marketing Expert certifié (Google)","Mai 2024 · mesure et performance des campagnes ; cours Google Analytics avancé, fév. 2024."),("Langues","Français natif · Anglais C1 · Espagnol A2")]
 
 def proj_card(slug, cover, alt, title, sub, depth_prefix="{P}"):
@@ -137,10 +137,10 @@ def cv_en():
     return '<a href="{P}' + CV_EN_FILE + '" download="CV-Massimo-Feltrin-EN.pdf" type="application/pdf">CV (EN) <span aria-hidden="true">↗</span></a>'
 
 def home():
-    title = "Massimo Feltrin — Chargé de communication et marketing"
+    title = "Massimo Feltrin, chargé de communication et marketing"
     desc = "Portfolio de Massimo Feltrin : communication, marketing digital, web et vidéo. Projets Solymea, Intermarché, TotalEnergies, ThinkDeep AI."
     ld = {"@context":"https://schema.org","@graph":[
-      {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Massimo Feltrin – Portfolio","inLanguage":"fr-FR"},
+      {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Massimo Feltrin, portfolio","inLanguage":"fr-FR"},
       {"@type":"Person","@id":SITE+"/#person","name":NAME,"url":SITE+"/","jobTitle":"Chargé de communication et marketing","image":absimg("sUqF4yxP3qoC7gc05fTXUhx6Q.jpg"),"address":{"@type":"PostalAddress","addressLocality":"Pau","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/in/massimo-feltrin"],"knowsAbout":["Communication digitale","Marketing digital","SEO","Google Analytics","Communication interne"]}]}
     s = head(title, desc, "/", jsonld=ld)
     s += '<div id="top"></div>' + nav("")
@@ -160,7 +160,7 @@ def home():
 <div class="intro-top"><img class="portrait" src="{img('sUqF4yxP3qoC7gc05fTXUhx6Q.jpg')}" alt="Portrait de Massimo Feltrin" width="240" height="240"><span class="status"><i aria-hidden="true"></i>Ouvert aux opportunités</span></div>
 <p class="hero-title serif" style="font-size:70px;line-height:1;letter-spacing:-.02em" aria-hidden="true">Massimo Feltrin.</p>
 <div class="bar" aria-hidden="true"></div>
-<p class="lead muted-l" style="color:var(--muted);font-size:17px;line-height:1.5">Je fais de la communication et du marketing digital. Plutôt éclectique, je trouve vite mes marques quelque soit le sujet. Passionné de foot et de jeux vidéo, je suis aussi de près la tech et l’IA.</p>
+<p class="lead muted-l" style="color:var(--muted);font-size:17px;line-height:1.5">Je fais de la communication et du marketing digital. Plutôt éclectique, je trouve vite mes marques quel que soit le sujet. Passionné de foot et de jeux vidéo, je suis aussi de près la tech et l’IA.</p>
 <div class="btns"><a class="btn primary" href="{{P}}projets/">Voir mes projets</a><a class="btn ghost" href="#parcours">Mon parcours ↓</a></div>
 </div>
 <div class="side">
@@ -204,7 +204,7 @@ def project_page(slug):
     title = d["title"] + " | Massimo Feltrin"
     ld = {"@context":"https://schema.org","@graph":[
       {"@type":"CreativeWork","@id":SITE+path+"#work","name":d["title"],"description":d["desc"],"url":SITE+path,"image":absimg(cov),"inLanguage":"fr-FR","author":{"@type":"Person","name":NAME,"url":SITE+"/"},"mainEntityOfPage":SITE+path},
-      ld_breadcrumb([("Accueil","/"),("Projets","/projets/"),(d["title"].split(" — ")[0],path)])]}
+      ld_breadcrumb([("Accueil","/"),("Projets","/projets/"),(d["title"].split(" : ")[0],path)])]}
     s = head(title, d["desc"], path, og=absimg(cov), og_alt=cov_alt, jsonld=ld, typ="article")
     s += '<div id="top"></div>' + nav("projets")
     meta = "".join(f'<div><span class="mono">{e(k)}</span><span>{e(v)}</span></div>' for k, v in d["meta"])
@@ -214,13 +214,13 @@ def project_page(slug):
     shots = d.get("shots") or []
     sh = ""
     if shots:
-        sh = '<section class="pp-sec" aria-labelledby="s3"><span class="mono">03 — Aperçus</span><h2 class="sr-only" id="s3">Aperçus du projet</h2><div class="shots n%d">' % len(shots) + "".join(f'<figure class="reveal"><img src="{img(i)}" alt="{e(a)}" loading="lazy" decoding="async"></figure>' for i, a in shots) + "</div></section>"
+        sh = '<section class="pp-sec" aria-labelledby="s3"><span class="mono">03. Aperçus</span><h2 class="sr-only" id="s3">Aperçus du projet</h2><div class="shots n%d">' % len(shots) + "".join(f'<figure class="reveal"><img src="{img(i)}" alt="{e(a)}" loading="lazy" decoding="async"></figure>' for i, a in shots) + "</div></section>"
     if d.get("video"):
         vurl, vlabel = d["video"]
         sh += f'<section class="pp-sec" aria-labelledby="s3v"><span class="mono">Reel Instagram</span><h2 class="sr-only" id="s3v">{e(vlabel)}</h2><div class="reel reveal"><video controls preload="none" playsinline aria-label="{e(vlabel)}" src="{e(vurl)}"></video></div></section>'
     if d.get("downloads"):
         cards = "".join(f'<a class="dl reveal" href="{e(u)}" target="_blank" rel="noopener"><i style="background:{c}" aria-hidden="true"></i><span class="mono">{e(sub)}</span><b>{e(t)}</b><span class="go" aria-hidden="true">Ouvrir la fiche ↗</span></a>' for t, sub, c, u in d["downloads"])
-        sh += f'<section class="pp-sec" aria-labelledby="s3"><span class="mono">03 — Les fiches à télécharger</span><h2 class="sr-only" id="s3">Les quatre fiches</h2><div class="dls">{cards}</div></section>'
+        sh += f'<section class="pp-sec" aria-labelledby="s3"><span class="mono">03. Les fiches à télécharger</span><h2 class="sr-only" id="s3">Les quatre fiches</h2><div class="dls">{cards}</div></section>'
     res_t, res = d["res"]
     stats = "".join(f'<div class="card rstat reveal"><b>{e(n)}</b><span class="muted-l">{e(l)}</span></div>' for n, l in res)
     quote = '<div class="card quote reveal"><p class="serif">Comprendre le sujet, identifier le public, trouver le bon format.</p><span class="mono">Ma méthode</span></div>' if d["quote"] else ""
@@ -234,10 +234,10 @@ def project_page(slug):
 <img class="pp-cover" src="{img(cov)}" alt="{e(cov_alt)}" width="1200" height="750" fetchpriority="high" decoding="async">
 <div class="pp-meta card">{meta}</div>
 </header>
-<section class="pp-sec two" aria-labelledby="s1"><div><span class="mono">01 — Contexte</span><h2 class="h2s" id="s1">{e(ctx_t)}</h2></div><div class="art">{"".join(f"<p>{e(x)}</p>" for x in ctx_p)}</div></section>
-<section class="pp-sec" aria-labelledby="s2"><span class="mono">02 — Approche</span><h2 class="h2s" id="s2">{e(steps_t)}</h2><div class="steps">{st}</div></section>
+<section class="pp-sec two" aria-labelledby="s1"><div><span class="mono">01. Contexte</span><h2 class="h2s" id="s1">{e(ctx_t)}</h2></div><div class="art">{"".join(f"<p>{e(x)}</p>" for x in ctx_p)}</div></section>
+<section class="pp-sec" aria-labelledby="s2"><span class="mono">02. Approche</span><h2 class="h2s" id="s2">{e(steps_t)}</h2><div class="steps">{st}</div></section>
 {sh}
-<section class="pp-sec" aria-labelledby="s4"><span class="mono">04 — Résultat</span><h2 class="h2s" id="s4">{e(res_t)}</h2><div class="rstats">{stats}</div>{quote}</section>
+<section class="pp-sec" aria-labelledby="s4"><span class="mono">04. Résultat</span><h2 class="h2s" id="s4">{e(res_t)}</h2><div class="rstats">{stats}</div>{quote}</section>
 <a class="next reveal" href="{{P}}work/{nx}/"><div><span class="mono">Projet suivant</span><h3 class="h3">{e(SHORT[nx])}</h3></div><span class="arrow" aria-hidden="true">→</span></a>
 <footer class="pp-foot muted-s"><span>© 2026 Massimo Feltrin</span><a href="{{H}}">← Retour à l’accueil</a></footer>
 {CONTACT}
