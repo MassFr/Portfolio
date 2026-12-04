@@ -131,7 +131,7 @@ def cv_en():
     """Bouton CV (EN) : affiché seulement si le PDF est présent dans assets/cv/."""
     if not (ROOT / CV_EN_FILE).exists():
         return ""
-    return '<a href="{P}' + CV_EN_FILE + '" target="_blank" rel="noopener">CV (EN) <span aria-hidden="true">↗</span></a>'
+    return '<a href="{P}' + CV_EN_FILE + '" download="CV-Massimo-Feltrin-EN.pdf" type="application/pdf">CV (EN) <span aria-hidden="true">↗</span></a>'
 
 def home():
     title = "Massimo Feltrin — Chargé de communication et marketing"
@@ -171,7 +171,7 @@ def home():
 <div class="row stack-m">
 <div class="card now"><span class="mono">Actuellement</span><p class="h3"><span>Création</span><span>d’un</span><em>site</em><span>pour</span><em>valoriser</em><span>des</span><span>projets</span><span>industriels</span><span>et</span><span>leurs</span><em>résultats</em></p>
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between" class="muted-s"><span>En cours · Projet personnel</span><span>90 %</span></div><div class="progress" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement du projet"><i></i></div></div></div>
-<div class="card findme"><span class="mono">Me trouver</span><div class="links"><a href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:{EMAIL}">E-mail <span aria-hidden="true">↗</span></a><a href="https://drive.google.com/uc?export=download&id=1weEzu6NZEarIPD7Pm4UT8WUWdmF8MFaT" target="_blank" rel="noopener">CV (FR) <span aria-hidden="true">↗</span></a>{cv_en()}</div></div>
+<div class="card findme"><span class="mono">Me trouver</span><div class="links"><a href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:{EMAIL}">E-mail <span aria-hidden="true">↗</span></a><a href="{{P}}assets/cv/CV-Massimo-Feltrin.pdf" download="CV-Massimo-Feltrin.pdf" type="application/pdf">CV (FR) <span aria-hidden="true">↗</span></a>{cv_en()}</div></div>
 </div>
 <div class="card tools"><h2 class="mono">Outils &amp; compétences</h2>{marquee(["Communication digitale","Marketing digital","SEO","Google Analytics","LinkedIn Campaigns","Mailchimp","UX/UI","Shopify"],False,36)}{marquee(["WordPress","Premiere Pro","Photoshop","Illustrator","Agents IA","n8n","Zapier","Claude"],True,30)}</div>
 </section>
