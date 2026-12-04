@@ -44,9 +44,9 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181816" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="{{P}}assets/img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="{{P}}assets/img/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="{{P}}assets/img/apple-touch-icon.png">
+<link rel="icon" href="{{P}}assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="{{P}}assets/img/icon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{P}}assets/img/apple-touch-icon.png?v=2">
 {fav_dark}
 <meta property="og:type" content="{typ}">
 <meta property="og:site_name" content="{NAME}, portfolio">
