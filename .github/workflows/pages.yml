@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
       - name: Télécharger les images
         run: python3 tools/fetch_images.py
+      - name: Générer les icônes
+        run: pip install pillow && python3 tools/make_icons.py
       - name: Générer les pages
         env:
           # À définir dans Settings > Secrets and variables > Actions > Variables

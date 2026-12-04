@@ -8,7 +8,8 @@ e = html.escape
 NAME = "Massimo Feltrin"
 GA_ID = os.environ.get("GA_ID", "G-MGGE26ZT9S")  # Google Analytics 4 (même propriété que l'ancien site)
 EMAIL = os.environ.get("CONTACT_EMAIL") or "contact@exemple.fr"  # défini au moment du build : CONTACT_EMAIL=... python3 tools/build.py
-OG_ID = "og-image.png"
+OG_ID = "GvTGEuUInlKXX3cSd2HizRVD1w.png"  # image de partage du site Framer (1200×630)
+FAV_DARK = "5QGdsOBrurrJsefjjRZ9xDuR0m0.png"
 
 def _local(i):
     return (ROOT / "assets" / "img" / i).exists()
@@ -29,6 +30,7 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
     url = f"{SITE}{path}"
     if not og or og.lower().endswith(".svg"):
         og = absimg(OG_ID)  # les réseaux sociaux n'affichent pas les SVG
+    fav_dark = f'<link rel="icon" href="{{P}}assets/img/{FAV_DARK}" type="image/png" media="(prefers-color-scheme: dark)">' if _local(FAV_DARK) else ""
     ga = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID else ""
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f'''<!doctype html>
@@ -46,6 +48,7 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 <link rel="icon" href="{{P}}assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="{{P}}assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{{P}}assets/img/apple-touch-icon.png">
+{fav_dark}
 <meta property="og:type" content="{typ}">
 <meta property="og:site_name" content="{NAME} — Portfolio">
 <meta property="og:locale" content="fr_FR">
