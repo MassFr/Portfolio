@@ -10,7 +10,7 @@ OUT = ROOT / "assets" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
 FAV = "KWXA6ZsmfafAucrjZPNXPWCo.png"  # favicon du site Framer (clair)
-ids = {FAV, "5QGdsOBrurrJsefjjRZ9xDuR0m0.png", "GvTGEuUInlKXX3cSd2HizRVD1w.png"}  # + favicon sombre + image de partage
+ids = {"GvTGEuUInlKXX3cSd2HizRVD1w.png"}  # + favicon sombre + image de partage
 for f in ROOT.rglob("*.html"):
     ids |= set(re.findall(r"framerusercontent\.com/images/([\w.-]+\.(?:png|jpe?g|svg|webp|gif))", f.read_text(encoding="utf-8")))
 

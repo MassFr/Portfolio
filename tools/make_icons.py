@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
-"""Génère les icônes du site (32, 192 et Apple 180) à partir du favicon Framer téléchargé par fetch_images.py.
-Sans effet si le favicon n'a pas été téléchargé (les icônes déjà présentes sont conservées)."""
+"""Dessine les icônes du site : un « m » sombre sur une tuile crème (32, 192 et Apple 180).
+Sans effet si la police Poppins est absente : les icônes déjà présentes sont conservées."""
 import pathlib
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 OUT = pathlib.Path(__file__).resolve().parent.parent / "assets" / "img"
-src = OUT / "KWXA6ZsmfafAucrjZPNXPWCo.png"
-if not src.exists():
-    raise SystemExit("favicon Framer absent : icônes inchangées")
-im = Image.open(src).convert("RGBA")
-im.resize((32, 32), Image.LANCZOS).save(OUT / "favicon-32.png")
-im.resize((192, 192), Image.LANCZOS).save(OUT / "icon-192.png")
-# l'icône Apple doit être opaque : fond blanc sous les zones transparentes
-bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
-Image.alpha_composite(bg, im).convert("RGB").resize((180, 180), Image.LANCZOS).save(OUT / "apple-touch-icon.png")
+FONT = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+CREAM, INK = (248, 236, 222), (24, 24, 24)
+if not pathlib.Path(FONT).exists():
+    raise SystemExit("police absente : icônes inchangées")
+
+def tile(size, rounded):
+    S = 1024
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0) if rounded else CREAM + (255,))
+    d = ImageDraw.Draw(im)
+    if rounded:
+        d.rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * .22), fill=CREAM + (255,))
+    f = ImageFont.truetype(FONT, int(S * .78))
+    l, t, r, b = d.textbbox((0, 0), "m", font=f)
+    d.text(((S - (r - l)) / 2 - l, (S - (b - t)) / 2 - t), "m", font=f, fill=INK)
+    return im.resize((size, size), Image.LANCZOS)
+
+tile(32, True).save(OUT / "favicon-32.png")
+tile(192, True).save(OUT / "icon-192.png")
+tile(180, False).convert("RGB").save(OUT / "apple-touch-icon.png")
 print("icônes générées")
