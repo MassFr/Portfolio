@@ -7,7 +7,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "assets" / "img"
 FONT = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
 CREAM, INK = (248, 236, 222), (24, 24, 24)
 if not pathlib.Path(FONT).exists():
-    raise SystemExit("police absente : icônes inchangées")
+    print("police absente : icônes inchangées"); raise SystemExit(0)
 
 def tile(size, rounded):
     S = 1024
