@@ -74,3 +74,15 @@
     g.querySelectorAll(".pc").forEach(function(p){p.hidden=!(f==="all"||p.dataset.cat.split(" ").indexOf(f)>-1)});
   })});
 })();
+
+/* mailto : si aucune messagerie ne s'ouvre, l'adresse est copiée */
+document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var addr=a.getAttribute('href').slice(7).split('?')[0],label=a.innerHTML;
+    setTimeout(function(){
+      if(document.visibilityState!=='visible'||!document.hasFocus())return;
+      var done=function(){a.textContent='Adresse copiée';setTimeout(function(){a.innerHTML=label},2500)};
+      try{navigator.clipboard.writeText(addr).then(done,function(){})}catch(e){}
+    },900);
+  });
+});

@@ -285,3 +285,6 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:16
 .stat{overflow-wrap:anywhere}
 
 .pp-link{margin-top:20px;align-self:flex-start}
+
+/* survol : vert menthe sur tous les boutons, dans les deux thèmes */
+a.btn:hover,a.btn.primary:hover,a.btn.ghost:hover,a.li:hover,.links a:hover,.pillmail a:hover,.cta-nav:hover,.menu a.cta:hover,.dl:hover .go,.fchip:hover,.back:hover,.cv a:hover{background:#4DFFBC!important;color:#151515!important}
