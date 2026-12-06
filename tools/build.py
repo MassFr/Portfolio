@@ -114,9 +114,9 @@ def title_words(parts):
     return "".join(f"<em>{e(t)}</em>" if a else f"<span>{e(t)}</span>" for t, a in parts)
 
 PROJECTS_HOME = [
- ("solymea", "rJ982O9XKn2qaU4NafuPjJanWGk.jpg", "Cartes de visite Solymea Jewelry sur fond terracotta", "Solymea", "Marque de bijoux et boutique Shopify"),
- ("coupe-na", "spqhnyzdMezrzv2QEo7vVvXBM.jpg", "Affiche « Champions 2026 » de la Coupe Nouvelle-Aquitaine", "Coupe Nouvelle-Aquitaine", "Communication sportive · concept"),
- ("fiches-revision", "a4LyN7KyJ96AZscAtWZKJjRt0VU.png", "Les quatre fiches de révision (maths, chimie, biologie, géologie) présentées comme des cartes d’interface", "Fiches de révision", "4 fiches de révision interactives · personnel"),
+ ("appli-revision", "appli-revision.jpg", "Écran d’accueil de l’application Mes révisions : progression du DAEU B et cinq matières", "Mes révisions", "Appli de révision DAEU B · personnel"),
+ ("punchline", "punchline.jpg", "Accueil du site Punchline : titre en grand sur fond bleu et pochettes d’albums", "Punchline", "Blindtests et mini-jeux musicaux · personnel"),
+ ("asm-stats", "asm-stats.jpg", "Accueil de Monaco Stats : prochain match, classement, buts marqués et meilleurs buteurs", "Monaco Stats", "Statistiques de l’AS Monaco · personnel"),
 ]
 DIPLOMES = [("2019-2020","Master 2 Stratégie d’innovation et communication","ENC Nantes","Titre de manager de projets innovants"),("2018-2019","Master 1 Management de projets de communication","ENC Nantes","Titre de chargé de développement commercial et marketing"),("2017-2018","Bachelor Marketing digital et réseaux sociaux","ISEFAC Nantes","Titre de chargé de communication 360°"),("2015-2017","DUT Métiers du multimédia et de l’internet","IUT Angoulême","")]
 JOBS = [("2025-2026","Site e-commerce et stratégie digitale","Solymea","E-commerce"),("2025","Chargé de marketing","ThinkDeep AI","IA"),("2022-2023","Chargé de communication","TotalEnergies","Industrie"),("2021-2022","Responsable digital e-commerce","Intermarché","Retail"),("2019-2020","Chargé de communication","Gérontopôle / Iprade","Recherche"),("2018-2019","Site web, SEO et catalogue produit","Hospimedi / Coveto","Web")]
@@ -191,7 +191,7 @@ def home():
 
 
 sys_path = str(ROOT / "tools"); import sys; sys.path.insert(0, sys_path)
-from data_c import A, LIST, ORDER, SHORT
+from data_d import A, LIST, ORDER, SHORT
 
 def cover_alt(slug):
     return A[slug]["cover"]
@@ -223,6 +223,8 @@ def project_page(slug):
     if d.get("downloads"):
         cards = "".join(f'<a class="dl reveal" href="{e(u)}" target="_blank" rel="noopener"><i style="background:{c}" aria-hidden="true"></i><span class="mono">{e(sub)}</span><b>{e(t)}</b><span class="go" aria-hidden="true">Ouvrir la fiche ↗</span></a>' for t, sub, c, u in d["downloads"])
         sh += f'<section class="pp-sec" aria-labelledby="s3"><span class="mono">03. Les fiches à télécharger</span><h2 class="sr-only" id="s3">Les quatre fiches</h2><div class="dls">{cards}</div></section>'
+    lk = d.get("link")
+    link_btn = f'<a class="btn primary pp-link" href="{e(lk[0])}" target="_blank" rel="noopener">{e(lk[1])} ↗</a>' if lk else ""
     res_t, res = d["res"]
     stats = "".join(f'<div class="card rstat reveal"><b>{e(n)}</b><span class="muted-l">{e(l)}</span></div>' for n, l in res)
     quote = '<div class="card quote reveal"><p class="serif">Comprendre le sujet, identifier le public, trouver le bon format.</p><span class="mono">Ma méthode</span></div>' if d["quote"] else ""
@@ -235,6 +237,7 @@ def project_page(slug):
 <p class="pp-lead muted-l">{e(d["lead"])}</p>
 <img class="pp-cover" src="{img(cov)}" alt="{e(cov_alt)}" width="1200" height="750" fetchpriority="high" decoding="async">
 <div class="pp-meta card">{meta}</div>
+{link_btn}
 </header>
 <section class="pp-sec two" aria-labelledby="s1"><div><span class="mono">01. Contexte</span><h2 class="h2s" id="s1">{e(ctx_t)}</h2></div><div class="art">{"".join(f"<p>{e(x)}</p>" for x in ctx_p)}</div></section>
 <section class="pp-sec" aria-labelledby="s2"><span class="mono">02. Approche</span><h2 class="h2s" id="s2">{e(steps_t)}</h2><div class="steps">{st}</div></section>
