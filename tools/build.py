@@ -260,6 +260,8 @@ def projets():
     allp = [("intermarche","QwFoJ7Sjq3b6Kxv3dQQD7lPQQs.svg","Illustration d’un post Facebook avec vidéo et graphique en hausse","Intermarché","Contenus web et communauté · 2021","com"),
             ("totalenergies","4eNAw3FyWpAeQrNCGbz1Dw3vI2M.svg","Illustration d’une usine et d’une éolienne avec une bulle de message","TotalEnergies","Communication de projets techniques · 2022","com red"),
             ("thinkdeep","m2hWiybWyql1e8FPLbvdsioHKE.svg","Illustration d’un réseau de points autour d’une puce « AI »","ThinkDeep AI","Marketing et IA souveraine · 2025","com red")] + list(LIST)
+    recents = ["appli-revision","asm-stats","atlas-totalenergies","punchline","fiches-revision","coupe-na","solymea","thinkdeep","tan","volcom","urban-revolution","lunesse","totalenergies","intermarche","iprade","gerontobservatoire","jaufertie"]  # du plus récent au plus ancien
+    allp.sort(key=lambda p: recents.index(p[0]))
     cards = "".join(f'<div class="pc" data-cat="{c}">{proj_card(sl, cv, al, t, sb)}</div>' for sl, cv, al, t, sb, c in allp)
     chips = "".join(f'<button type="button" class="fchip{" on" if k=="all" else ""}" data-f="{k}" aria-pressed="{"true" if k=="all" else "false"}">{t}</button>' for k, t in [("all","Tous"),("web","Sites web &amp; UX/UI"),("red","Rédaction"),("id","Identité &amp; graphisme"),("com","Communication &amp; marketing")])
     ld = {"@context":"https://schema.org","@graph":[
