@@ -13,7 +13,7 @@ A["appli-revision"] = dict(
  steps=("Des chapitres, des exercices, un planning",[("Reprendre le programme","42 chapitres issus du cours en ligne du DAEU B 2026 : biologie, chimie, géologie, mathématiques et français. Chaque chapitre a sa fiche avec les notions clés."),("S’entraîner sans fin","En maths et en chimie, les exercices sont générés avec des valeurs au hasard, et la correction est calculée étape par étape. Les autres matières ont une banque d’exercices rédigés et corrigés."),("Organiser la semaine","Un planning de la semaine, une barre de progression par matière et un tirage « au hasard » pour réviser un chapitre sans choisir.")]),
  shots=[],
  res=("L’application en chiffres",[("42","chapitres dans 5 matières"),("0","compte à créer, et aucune connexion nécessaire une fois l’appli ouverte"),("2","systèmes : iPhone (Safari) et Android (Chrome) pour l’installer")]),
- quote=False, nxt="intermarche")
+ quote=False, nxt="punchline")
 
 A["punchline"] = dict(
  kicker="Projet personnel · jeux musicaux", title="Punchline : blindtests, mini-jeux et tierlists",
@@ -26,7 +26,7 @@ A["punchline"] = dict(
  steps=("Écouter, deviner, classer",[("Les blindtests","245 blindtests classés par thème ou par artiste, et un créateur pour monter le sien."),("Les mini-jeux","15 mini-jeux autour de la musique, avec un classement par jeu enregistré dans le navigateur."),("Les tierlists","Classer des albums à partir de leurs pochettes, pour comparer ses goûts.")]),
  shots=[],
  res=("Punchline en chiffres",[("15","mini-jeux"),("245","blindtests"),("1","seul fichier HTML, sans compte ni inscription")]),
- quote=False, nxt="intermarche")
+ quote=False, nxt="punchline")
 
 A["asm-stats"] = dict(
  kicker="Projet personnel · statistiques de football", title="Monaco Stats : les chiffres de l’AS Monaco au même endroit",
@@ -39,7 +39,7 @@ A["asm-stats"] = dict(
  steps=("Collecter, assembler, afficher",[("Récupérer les données","Des scripts Python lisent les statistiques officielles, les effectifs, le calendrier et le classement sur asmonaco.com, ainsi que les positions de tirs et les xG sur Understat."),("Les mettre à jour seul","Un workflow GitHub Actions relance la collecte chaque matin, pour que les chiffres restent à jour sans intervention."),("Les rendre lisibles","Fiche joueur avec carte de chaleur des tirs et radar, comparateur de deux joueurs, calendrier exportable, équipe de la saison en 4-3-3 et page dédiée aux jeunes.")]),
  shots=[],
  res=("Monaco Stats en chiffres",[("1×/jour","mise à jour automatique des données"),("2","saisons couvertes : 2025/26 et 2026/27"),("2","langues : français et anglais")]),
- quote=False, nxt="intermarche")
+ quote=False, nxt="punchline")
 
 A["atlas-totalenergies"] = dict(
  kicker="Projet personnel · TotalEnergies", title="Atlas des projets TotalEnergies : 58 projets expliqués",
@@ -52,7 +52,7 @@ A["atlas-totalenergies"] = dict(
  steps=("Choisir, expliquer, situer",[("Sélectionner 58 projets","Du champ gazier de la mer du Nord à la centrale solaire du Texas : des projets réels, présentés avec les chiffres publiés."),("Expliquer chaque projet","Une fiche par projet, en français et en anglais, avec la source et une carte de localisation. Les positions sont approximatives."),("Vérifier avant de publier","Des tests automatiques contrôlent l’affichage sur 11 tailles d’écran, les contrastes, les titres, les descriptions et les liens.")]),
  shots=[],
  res=("L’atlas en chiffres",[("58","projets expliqués"),("2","documents publics comme seules sources"),("2","langues : français et anglais, en thème clair ou sombre")]),
- quote=False, nxt="intermarche")
+ quote=False, nxt="punchline")
 
 LIST += [
  ("appli-revision","appli-revision.jpg","Écran d’accueil de l’application Mes révisions : progression du DAEU B et cinq matières","Mes révisions","Appli de révision DAEU B · 2026","web"),
@@ -62,5 +62,11 @@ LIST += [
 ]
 ORDER += ["appli-revision","punchline","asm-stats","atlas-totalenergies"]
 SHORT.update({"appli-revision":"Mes révisions : l’appli du DAEU B","punchline":"Punchline : blindtests et mini-jeux","asm-stats":"Monaco Stats : statistiques de l’AS Monaco","atlas-totalenergies":"Atlas TotalEnergies : 58 projets expliqués"})
+for i, s in enumerate(ORDER):
+    A[s]["nxt"] = ORDER[(i+1) % len(ORDER)]
+
+# retirés du portfolio (illustrations provisoires, pas de vrai projet à montrer)
+for _s in ("intermarche", "totalenergies", "thinkdeep"):
+    ORDER.remove(_s); A.pop(_s, None); SHORT.pop(_s, None)
 for i, s in enumerate(ORDER):
     A[s]["nxt"] = ORDER[(i+1) % len(ORDER)]
