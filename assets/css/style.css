@@ -112,7 +112,7 @@ main>section,main>div{width:100%;max-width:1180px}
 .stat b{font:400 56px/1 var(--serif);letter-spacing:-.02em}
 .now{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:230px}
 .progress{height:6px;border-radius:999px;background:var(--soft);overflow:hidden}
-.progress i{display:block;height:100%;width:89.7%;background:var(--accent);border-radius:999px}
+.progress i{display:block;height:100%;width:5%;background:var(--accent);border-radius:999px}
 .findme{display:flex;flex-direction:column;gap:24px}
 .links{display:flex;gap:10px;flex-wrap:wrap}
 .links a{flex:1 1 40%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 18px;background:var(--soft);border-radius:16px;font:500 15px/1.5 var(--sans);transition:transform .2s,background-color .2s}
