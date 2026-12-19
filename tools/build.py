@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Génère toutes les pages statiques. Usage : SITE_URL=https://exemple.fr python3 tools/build.py"""
 import os, json, html, pathlib
+from urllib.parse import urlparse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = os.environ.get("SITE_URL", "https://massimofeltrin.github.io").rstrip("/")
+SITE = os.environ.get("SITE_URL") or "https://massfr.github.io/Portfolio".rstrip("/")
 IMG = "https://framerusercontent.com/images/"
 e = html.escape
 NAME = "Massimo Feltrin"
@@ -25,7 +26,9 @@ def absimg(i):
 SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#FF4D4D"/>' + "".join(f'<line x1="12" y1="1.8" x2="12" y2="4.2" stroke="#FF4D4D" stroke-width="2" stroke-linecap="round" transform="rotate({i*45} 12 12)"/>' for i in range(8)) + '</svg>'
 MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="#F1F1EC"/></svg>'
 
-def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", jsonld=None, robots="index,follow", typ="website"):
+FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif&display=swap"
+
+def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", jsonld=None, robots="index,follow", typ="website", canonical=True):
     url = f"{SITE}{path}"
     if not og or og.lower().endswith(".svg"):
         og = absimg(OG_ID)  # les réseaux sociaux n'affichent pas les SVG
@@ -43,17 +46,18 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 <meta name="author" content="{NAME}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181816" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="{url}">
+{f'<link rel="canonical" href="{url}">' if canonical else ""}
 <link rel="icon" href="{{P}}assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="icon" href="{{P}}assets/img/icon-192.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{{P}}assets/img/apple-touch-icon.png?v=2">
+<link rel="manifest" href="{{P}}site.webmanifest">
 {fav_dark}
 <meta property="og:type" content="{typ}">
 <meta property="og:site_name" content="{NAME}, portfolio">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}">
+{f'<meta property="og:url" content="{url}">' if canonical else ""}
 <meta property="og:image" content="{e(og)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -64,7 +68,9 @@ def head(title, desc, path, og=None, og_alt="Portfolio de Massimo Feltrin", json
 <meta name="twitter:image" content="{e(og)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="style" href="{FONTS}">
+<link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <link rel="stylesheet" href="{{P}}assets/css/style.css">
 <script>try{{var t=localStorage.getItem("bentofolio-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 {ld}
@@ -90,7 +96,7 @@ def nav(cur=""):
 </nav></header>
 '''
 
-FOOT = '''<footer class="foot muted-s" style="max-width:1180px;margin:0 auto 32px;padding:0 28px"><span>© 2026 Massimo Feltrin</span><a href="#top" class="btn-txt" style="color:var(--ink)">Haut de page ↑</a></footer>
+FOOT = '''<footer class="foot muted-s"><span>© 2026 Massimo Feltrin</span><a href="#top" class="btn-txt">Haut de page ↑</a></footer>
 <script src="{P}assets/js/main.js" defer></script>
 </body>
 </html>
@@ -138,10 +144,10 @@ def cv_en():
 
 def home():
     title = "Massimo Feltrin, chargé de communication et marketing"
-    desc = "Portfolio de Massimo Feltrin : communication, marketing digital, web et vidéo. Projets Solymea, Intermarché, TotalEnergies, ThinkDeep AI."
+    desc = "Portfolio de Massimo Feltrin, chargé de communication et marketing digital à Pau : sites web, vidéo, identité visuelle et projets persos (Solymea, Punchline)."
     ld = {"@context":"https://schema.org","@graph":[
       {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Massimo Feltrin, portfolio","inLanguage":"fr-FR"},
-      {"@type":"Person","@id":SITE+"/#person","name":NAME,"url":SITE+"/","jobTitle":"Chargé de communication et marketing","image":absimg("sUqF4yxP3qoC7gc05fTXUhx6Q.jpg"),"address":{"@type":"PostalAddress","addressLocality":"Pau","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/in/massimo-feltrin"],"knowsAbout":["Communication digitale","Marketing digital","SEO","Google Analytics","Communication interne"]}]}
+      {"@type":"Person","@id":SITE+"/#person","name":NAME,"url":SITE+"/","jobTitle":"Chargé de communication et marketing","image":absimg("sUqF4yxP3qoC7gc05fTXUhx6Q.jpg"),"address":{"@type":"PostalAddress","addressLocality":"Pau","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/in/massimo-feltrin"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"ENC Nantes"},{"@type":"CollegeOrUniversity","name":"IUT Angoulême"}],"knowsAbout":["Communication digitale","Marketing digital","SEO","Google Analytics","Communication interne"]}]}
     s = head(title, desc, "/", jsonld=ld)
     s += '<div id="top"></div>' + nav("")
     cards = "".join(proj_card(*p) for p in PROJECTS_HOME)
@@ -154,14 +160,13 @@ def home():
     jobs = "".join(f'<div class="job"><span class="mono when">{w}</span><div class="what"><span class="ttl">{e(t)}</span><span class="muted-s">{e(o)}</span></div><span class="mono tag">{e(g)}</span></div>' for w,t,o,g in JOBS)
     certs = "".join(f'<div class="cert reveal"><div><span class="ttl">{e(t)}</span><span class="muted-s">{e(d)}</span></div><span class="btn-txt" aria-hidden="true">→</span></div>' for t,d in CERTS)
     s += f'''<main id="contenu">
-<h1 class="sr-only">Massimo Feltrin, chargé de communication et marketing digital</h1>
 <section class="hero" aria-label="Présentation">
 <div class="row stack-m">
 <div class="card intro">
-<div class="intro-top"><img class="portrait" src="{img('sUqF4yxP3qoC7gc05fTXUhx6Q.jpg')}" alt="Portrait de Massimo Feltrin" width="240" height="240"><span class="status"><i aria-hidden="true"></i>Ouvert aux opportunités</span></div>
-<p class="hero-title serif" style="font-size:70px;line-height:1;letter-spacing:-.02em" aria-hidden="true">Massimo Feltrin.</p>
+<div class="intro-top"><img class="portrait" src="{img('sUqF4yxP3qoC7gc05fTXUhx6Q.jpg')}" alt="Portrait de Massimo Feltrin" width="240" height="240" fetchpriority="high" decoding="async"><span class="status"><i aria-hidden="true"></i>Ouvert aux opportunités</span></div>
+<h1 class="hero-title">Massimo Feltrin.<span class="sr-only"> Chargé de communication et marketing digital à Pau</span></h1>
 <div class="bar" aria-hidden="true"></div>
-<p class="lead muted-l" style="color:var(--muted);font-size:17px;line-height:1.5">Je fais de la communication et du marketing digital. Plutôt éclectique, je trouve vite mes marques quel que soit le sujet. Passionné de foot et de jeux vidéo, je suis aussi de près la tech et l’IA.</p>
+<p class="lead">Je fais de la communication et du marketing digital. Plutôt éclectique, je trouve vite mes marques quel que soit le sujet. Passionné de foot et de jeux vidéo, je suis aussi de près la tech et l’IA.</p>
 <div class="btns"><a class="btn primary" href="{{P}}projets/">Voir mes projets</a><a class="btn ghost" href="#parcours">Mon parcours ↓</a></div>
 </div>
 <div class="side">
@@ -193,6 +198,30 @@ def home():
 sys_path = str(ROOT / "tools"); import sys; sys.path.insert(0, sys_path)
 from data_d import A, LIST, ORDER, SHORT
 
+# <title> de 60 caractères au plus (au-delà, Google coupe), description de 160 au plus
+SEO_TITLE = {
+ "solymea": "Solymea, boutique Shopify de bijoux",
+ "lunesse": "Délices de Lunesse : logo et charte",
+ "jaufertie": "Parc de la Jaufertie : flyers et affiches",
+ "gerontobservatoire": "GérontObservatoire : journal et newsletter",
+ "iprade": "Iprade : identité visuelle et WordPress",
+ "coupe-na": "Coupe Nouvelle-Aquitaine, affiche et post",
+ "urban-revolution": "Urban Revolution, affiche de festival",
+ "tan": "Appli TAN Nantes : maquettes UX/UI",
+ "volcom": "Univers Volcom : exploration typographique",
+ "fiches-revision": "Fiches de révision interactives DAEU B",
+ "appli-revision": "Mes révisions, une appli pour le DAEU B",
+ "punchline": "Punchline : blindtests et mini-jeux",
+ "asm-stats": "Monaco Stats : les chiffres de l’AS Monaco",
+ "atlas-totalenergies": "Atlas des projets TotalEnergies",
+}
+SEO_DESC = {
+ "tan": "Projet personnel : maquettes mobile d’une application TAN (Nantes) plus claire, avec choix du départ et de l’arrivée et un trajet lisible, sous Adobe XD.",
+ "asm-stats": "Projet personnel : Monaco Stats, un site de statistiques sur l’AS Monaco avec fiches joueurs, matchs, xG et comparateur, mis à jour chaque jour.",
+ "atlas-totalenergies": "Projet personnel : un atlas non officiel de 58 projets TotalEnergies, expliqués à partir du Document d’enregistrement universel 2025.",
+ "appli-revision": "Projet personnel : une appli de révision pour le DAEU B, installable sur téléphone, avec 42 chapitres, des exercices corrigés et un planning.",
+}
+
 def cover_alt(slug):
     return A[slug]["cover"]
 
@@ -203,11 +232,12 @@ def project_page(slug):
     d = A[slug]
     path = f"/work/{slug}/"
     cov, cov_alt = d["cover"]
-    title = d["title"] + " | Massimo Feltrin"
+    title = SEO_TITLE.get(slug, d["title"]) + " | Massimo Feltrin"
+    desc = SEO_DESC.get(slug, d["desc"])
     ld = {"@context":"https://schema.org","@graph":[
-      {"@type":"CreativeWork","@id":SITE+path+"#work","name":d["title"],"description":d["desc"],"url":SITE+path,"image":absimg(cov),"inLanguage":"fr-FR","author":{"@type":"Person","name":NAME,"url":SITE+"/"},"mainEntityOfPage":SITE+path},
+      {"@type":"CreativeWork","@id":SITE+path+"#work","name":d["title"],"description":desc,"url":SITE+path,"image":absimg(cov),"inLanguage":"fr-FR","author":{"@type":"Person","name":NAME,"url":SITE+"/"},"mainEntityOfPage":SITE+path},
       ld_breadcrumb([("Accueil","/"),("Projets","/projets/"),(d["title"].split(" : ")[0],path)])]}
-    s = head(title, d["desc"], path, og=absimg(cov), og_alt=cov_alt, jsonld=ld, typ="article")
+    s = head(title, desc, path, og=absimg(cov), og_alt=cov_alt, jsonld=ld, typ="article")
     s += '<div id="top"></div>' + nav("projets")
     meta = "".join(f'<div><span class="mono">{e(k)}</span><span>{e(v)}</span></div>' for k, v in d["meta"])
     ctx_t, ctx_p = d["ctx"]
@@ -255,7 +285,7 @@ def project_page(slug):
 
 def projets():
     path = "/projets/"
-    title = "Tous mes projets : communication, marketing, identité visuelle | Massimo Feltrin"
+    title = "Projets en communication, marketing et web | Massimo Feltrin"
     desc = "Tous les projets de Massimo Feltrin : communication, marketing digital, sites web, identité visuelle, rédaction et projets personnels, de 2016 à 2026."
     allp = list(LIST)
     recents = ["appli-revision","asm-stats","atlas-totalenergies","punchline","fiches-revision","coupe-na","solymea","tan","volcom","urban-revolution","lunesse","iprade","gerontobservatoire","jaufertie"]  # du plus récent au plus ancien
@@ -282,19 +312,24 @@ def projets():
     write(path, finish(s, 1))
 
 def not_found():
-    s = head("Page introuvable | Massimo Feltrin", "Cette page n’existe pas.", "/404.html", robots="noindex,follow")
+    s = head("Page introuvable | Massimo Feltrin", "Cette page n’existe pas.", "/404.html", robots="noindex,follow", canonical=False)
     s += nav("") + '''<main id="contenu" style="min-height:60vh;justify-content:center;align-items:flex-start"><p class="mono">Erreur 404</p><h1 class="h2 big"><span>Page</span><em>introuvable</em></h1><p class="muted-l">Le lien est peut-être ancien. Retournez à l’accueil ou parcourez les projets.</p><div class="btns"><a class="btn primary" href="{H}">Accueil</a><a class="btn ghost" href="{P}projets/">Voir les projets</a></div></main><script src="{P}assets/js/main.js" defer></script></body></html>'''
     # chemins absolus : la 404 peut être servie depuis n'importe quelle URL
-    s = s.replace("{P}", "/").replace("{H}", "/")
+    base = (urlparse(SITE).path.rstrip("/") or "") + "/"
+    s = s.replace("{P}", base).replace("{H}", base)
     (ROOT / "404.html").write_text(s, encoding="utf-8")
 
 def seo_files():
     urls = [("/", "1.0")] + [("/projets/", "0.9")] + [(f"/work/{x}/", "0.8") for x in ORDER]
     today = __import__("datetime").date.today().isoformat()
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>\n" for u, p in urls) + "</urlset>\n"
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u, p in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    man = {"name": "Massimo Feltrin, portfolio", "short_name": "M. Feltrin", "lang": "fr", "start_url": "./", "display": "browser",
+           "background_color": "#ffffff", "theme_color": "#ffffff",
+           "icons": [{"src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+    (ROOT / "site.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
 
 if __name__ == "__main__":
     home(); projets(); [project_page(x) for x in ORDER]; not_found(); seo_files()
