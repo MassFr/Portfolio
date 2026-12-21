@@ -107,10 +107,17 @@ def finish(s, depth):
     H = P or "./"
     return s.replace("{P}", P).replace("{H}", H).replace("{EMAIL}", EMAIL)
 
+# version des fichiers CSS/JS dans l'URL : le navigateur recharge la feuille de style dès qu'elle change
+import hashlib
+def _v(rel):
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+def bust(s):
+    return s.replace("assets/css/style.css\"", f"assets/css/style.css?v={_v('assets/css/style.css')}\"").replace("assets/js/main.js\"", f"assets/js/main.js?v={_v('assets/js/main.js')}\"")
+
 def write(path, content):
     f = ROOT / path.strip("/") / "index.html" if path != "/" else ROOT / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(content, encoding="utf-8")
+    f.write_text(bust(content), encoding="utf-8")
 
 def marquee(items, rev=False, dur=40):
     g = lambda hidden: f'<div class="marq-group"{" aria-hidden=\"true\"" if hidden else ""}>' + "".join(f'<span class="chip">{e(i)}</span>' for i in items) + "</div>"
@@ -322,7 +329,7 @@ def not_found():
     # chemins absolus : la 404 peut être servie depuis n'importe quelle URL
     base = (urlparse(SITE).path.rstrip("/") or "") + "/"
     s = s.replace("{P}", base).replace("{H}", base)
-    (ROOT / "404.html").write_text(s, encoding="utf-8")
+    (ROOT / "404.html").write_text(bust(s), encoding="utf-8")
 
 def seo_files():
     urls = [("/", "1.0")] + [("/projets/", "0.9")] + [(f"/work/{x}/", "0.8") for x in ORDER]
