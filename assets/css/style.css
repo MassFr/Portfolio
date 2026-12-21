@@ -310,3 +310,13 @@ footer.foot a{color:var(--ink)}
 .next:hover .arrow{transform:translateX(6px)}
 .marq:hover .marq-track{animation-play-state:paused}
 a.btn:hover,a.btn.primary:hover,a.btn.ghost:hover,a.li:hover,.links a:hover,.pillmail a:hover,.cta-nav:hover,.menu a.cta:hover,.dl:hover .go,.fchip:hover,.back:hover,.cv a:hover,.badges a:hover{background:#4DFFBC!important;color:#151515!important}}
+
+/* Accueil : les 3 projets récents et « Voir tout » sur une seule ligne sur ordinateur */
+@media (min-width:1100px){
+  .grid2.recents{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .recents .proj{gap:14px;padding:8px 8px 16px}
+  .recents .proj .cover{aspect-ratio:4/3}
+  .recents .proj h3{font-size:17px}
+  .recents .proj .muted-l{font-size:14px}
+}
+@media (min-width:1100px){.recents .arrow{width:40px;height:40px}}

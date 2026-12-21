@@ -187,7 +187,7 @@ def home():
 </div>
 <div class="card tools"><h2 class="mono">Outils &amp; compétences</h2>{marquee(["Communication digitale","Marketing digital","SEO","Google Analytics","LinkedIn Campaigns","Mailchimp","UX/UI","Shopify"],False,36)}{marquee(["WordPress","Premiere Pro","Photoshop","Illustrator","Agents IA","n8n","Zapier","Claude"],True,30)}</div>
 </section>
-<section class="section" id="projets" aria-labelledby="t-projets"><div class="head"><h2 class="h2" id="t-projets">{title_words([("Projets",0),("récents",1)])}</h2><span class="mono">2021 – 2026</span></div><div class="grid2">{cards}</div></section>
+<section class="section" id="projets" aria-labelledby="t-projets"><div class="head"><h2 class="h2" id="t-projets">{title_words([("Projets",0),("récents",1)])}</h2><span class="mono">2021 – 2026</span></div><div class="grid2 recents">{cards}</div></section>
 <section class="section" id="parcours" aria-labelledby="t-parcours"><div class="head"><h2 class="h2" id="t-parcours">{title_words([("Mon parcours",0),("pro",1)])}</h2><span class="mono">Expérience</span></div><div class="card jobs">{jobs}</div></section>
 <section class="section" id="diplomes" aria-labelledby="t-dip"><div class="head"><h2 class="h2" id="t-dip">{title_words([("Mes",0),("diplômes",1)])}</h2><span class="mono">Formation</span></div><div class="dgrid">{dips}</div></section>
 <section class="section" id="certifications" aria-labelledby="t-certs"><div class="head"><h2 class="h2" id="t-certs">{title_words([("Certifications &",0),("langues",1)]).replace("&amp;","&amp;")}</h2><span class="mono">À jour 2026</span></div><div class="card certs">{certs}</div></section>
