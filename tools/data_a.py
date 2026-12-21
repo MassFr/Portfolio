@@ -36,13 +36,13 @@ A["thinkdeep"] = dict(
  res=("Deux mois de mission",[("2","mois de mission"),("2","canaux de leads : emailing et LinkedIn"),("3","outils de suivi des performances")]),
  quote=Q, nxt="solymea")
 A["solymea"] = dict(
- kicker="Marque de bijoux et boutique Shopify · 2026", title="Solymea : lancer une marque de bijoux et sa boutique en ligne",
+ kicker="Marque de bijoux et boutique Shopify · 2026", title="Solymea : une marque de bijoux et sa boutique en ligne, lancées de zéro",
  lead="J’ai monté la boutique Shopify, photographié et filmé les bijoux, et lancé la marque sur Instagram et TikTok.",
  desc="Étude de cas Solymea : boutique Shopify, rédaction SEO, shooting, vidéo et réseaux sociaux pour lancer une marque de bijoux en collections éphémères.",
  cover=("r4JmkX7vyynOMlKQkQHCL9KUlA.jpeg","Cartes de visite Solymea Jewelry sur fond terracotta"),
  meta=[("Rôle","Site Shopify, rédaction SEO, shooting, vidéo et communication"),("Client","Solymea (solymea.com)"),("Période","Nov. 2025 – avr. 2026"),("Public","Clients en ligne")],
- ctx=("Lancer une marque de bijoux de zéro",["Solymea vend des bijoux en collections éphémères. Au départ, il n’y avait ni site, ni photos, ni réseaux sociaux.","Je me suis occupé de tout ça, du site jusqu’au tournage des vidéos."]),
- steps=("Tout construire en même temps",[("Site Shopify","J’ai créé la boutique Shopify et écrit les contenus : collection L’Aurore, fiches produits, page À propos, blog et FAQ. Les textes sont rédigés pour le référencement."),("Visuels et vidéo","J’ai shooté les produits, tourné et monté les vidéos, et dessiné les supports avec Photoshop, Illustrator et Premiere Pro."),("Réseaux sociaux","Je publie sur Instagram (@solymeajewelry) et TikTok. J’ai aussi fait une story FAQ : collections éphémères, livraison, retours et entretien des bijoux.")]),
+ ctx=("Une marque qui n’existait pas encore",["Solymea vend des bijoux en collections éphémères. Quand j’ai commencé, en novembre 2025, la marque n’avait ni logo ni site.","Jusqu’en avril 2026, je m’en suis occupé presque entièrement : le logo, la boutique, les photos, les vidéos et les comptes Instagram et TikTok."]),
+ steps=("Tout construire en même temps",[("Site Shopify","J’ai monté la boutique sur Shopify et écrit tous les textes, de la collection L’Aurore à la FAQ en passant par les fiches produits, la page À propos et le blog. Les fiches produits sont rédigées pour le référencement."),("Visuels et vidéo","J’ai photographié les bijoux en studio, en packshot et en mise en scène, puis retouché les images. Je tourne et monte aussi les vidéos, sous Premiere Pro."),("Réseaux sociaux","Je publie sur Instagram (@solymeajewelry) et sur TikTok. Sur Instagram, la story FAQ répond aux questions qui reviennent souvent : comment marchent les collections éphémères, la livraison, les retours et l’entretien des bijoux.")]),
  shots=[("bmIUnj9KmAQzzzouD9zB1iK07I.png","Page d’accueil de la boutique Shopify Solymea, collection L’Aurore"),("ZBapFxQYribV68l46m5qrepnBH0.png","Page produit des boucles Solstice sur la boutique Solymea"),("hgrO3odIoc2c22HlFGwUXSF3ZT8.jpeg","Visuel de la collection Solymea")],
- res=("Une marque de bijoux en ligne",[("30+","visuels produits"),("20+","références au catalogue"),("5+","rubriques sur le site")]),
+ res=("Ce que contient la boutique",[("30+","visuels produits"),("20+","références au catalogue"),("5+","rubriques sur le site")]),
  video=("https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4","Reel Instagram de la collection L’Aurore (Solymea)"), quote=Q, nxt="lunesse")

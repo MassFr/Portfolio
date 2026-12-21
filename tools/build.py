@@ -257,7 +257,7 @@ def project_page(slug):
     link_btn = f'<a class="btn primary pp-link" href="{e(lk[0])}" target="_blank" rel="noopener">{e(lk[1])} ↗</a>' if lk else ""
     res_t, res = d["res"]
     stats = "".join(f'<div class="card rstat reveal"><b>{e(n)}</b><span class="muted-l">{e(l)}</span></div>' for n, l in res)
-    quote = '<div class="card quote reveal"><p class="serif">Comprendre le sujet, identifier le public, trouver le bon format.</p><span class="mono">Ma méthode</span></div>' if d["quote"] else ""
+    quote = '<div class="card quote reveal"><p class="serif">D’abord comprendre le sujet et à qui on parle, ensuite choisir le format.</p><span class="mono">Ma méthode</span></div>' if d["quote"] else ""
     nx = d["nxt"]
     s += f'''<main id="contenu" class="pp">
 <header class="pp-head">
@@ -270,9 +270,9 @@ def project_page(slug):
 {link_btn}
 </header>
 <section class="pp-sec two" aria-labelledby="s1"><div><span class="mono">01. Contexte</span><h2 class="h2s" id="s1">{e(ctx_t)}</h2></div><div class="art">{"".join(f"<p>{e(x)}</p>" for x in ctx_p)}</div></section>
-<section class="pp-sec" aria-labelledby="s2"><span class="mono">02. Approche</span><h2 class="h2s" id="s2">{e(steps_t)}</h2><div class="steps">{st}</div></section>
+<section class="pp-sec" aria-labelledby="s2"><span class="mono">02. Approche</span><h2 class="h2s" id="s2">{e(steps_t)}</h2><div class="steps n{len(steps)}">{st}</div></section>
 {sh}
-<section class="pp-sec" aria-labelledby="s4"><span class="mono">04. Résultat</span><h2 class="h2s" id="s4">{e(res_t)}</h2><div class="rstats">{stats}</div>{quote}</section>
+<section class="pp-sec" aria-labelledby="s4"><span class="mono">04. Résultat</span><h2 class="h2s" id="s4">{e(res_t)}</h2><div class="rstats n{len(res)}">{stats}</div>{quote}</section>
 <a class="next reveal" href="{{P}}work/{nx}/"><div><span class="mono">Projet suivant</span><h3 class="h3">{e(SHORT[nx])}</h3></div><span class="arrow" aria-hidden="true">→</span></a>
 <footer class="pp-foot muted-s"><span>© 2026 Massimo Feltrin</span><a href="{{H}}">← Retour à l’accueil</a></footer>
 {CONTACT}

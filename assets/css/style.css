@@ -259,6 +259,7 @@ footer.foot a{color:var(--ink)}
 .dl b{font:400 32px/1.1 var(--serif);letter-spacing:-.01em}
 .dl .go{font:500 15px/1.5 var(--sans);color:var(--accent);margin-top:8px}
 .rstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+@media (min-width:810px){.rstats.n2,.steps.n2{grid-template-columns:repeat(2,1fr)}}
 .rstat{display:flex;flex-direction:column;gap:8px}
 .rstat b{font:400 clamp(44px,2vw + 30px,56px)/1 var(--serif);letter-spacing:-.02em}
 .quote{margin-top:0;background:var(--night);color:#fff;border-color:transparent;display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,40px)}

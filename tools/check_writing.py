@@ -3,7 +3,7 @@
 Usage : python3 tools/check_writing.py   (code de sortie 1 s'il reste des alertes)"""
 import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
-FILES = [ROOT/"build.py", ROOT/"data_a.py", ROOT/"data_b.py", ROOT/"data_c.py"]
+FILES = [ROOT/"build.py", ROOT/"data_a.py", ROOT/"data_b.py", ROOT/"data_c.py", ROOT/"data_d.py"]
 RULES = [
  (r" — ", "tiret cadratin : préférer deux-points, virgule ou point"),
  (r"\bsimples?\b|\bsimplement\b", "« simple » : mot passe-partout, dire ce qui est vraiment facile"),
