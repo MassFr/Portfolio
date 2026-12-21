@@ -161,6 +161,9 @@ img{max-width:100%}
 .pillmail a{background:var(--card);color:var(--ink);padding:14px 22px;border-radius:999px}
 :root:not([data-theme="dark"]) .pillmail a{background:#fff}
 .li{display:flex;justify-content:center;padding:18px 22px;background:var(--accent);border-radius:999px;font:500 15px/1.5 var(--sans);color:#fff;transition:transform .2s}
+.lis{display:flex;gap:10px;flex-wrap:wrap}
+.lis .li{flex:1 1 200px;align-items:center;gap:8px}
+.li.gh{background:transparent;border:1px solid rgba(255,255,255,.3)}
 footer.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1180px;margin:0 auto 32px;padding:0 28px}
 footer.foot a{color:var(--ink)}
 .pillmail span{min-width:0;overflow-wrap:anywhere}
