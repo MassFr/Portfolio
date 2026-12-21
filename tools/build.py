@@ -120,9 +120,9 @@ def title_words(parts):
     return "".join(f"<em>{e(t)}</em>" if a else f"<span>{e(t)}</span>" for t, a in parts)
 
 PROJECTS_HOME = [
+ ("bureau-3d", "bureau-3d.jpg", "Le bureau de Massimo en 3D : une pièce meublée posée sur une île flottante, avec une cascade et des nuages", "Le bureau en 3D", "Portfolio interactif en 3D · personnel"),
  ("appli-revision", "appli-revision.jpg", "Écran d’accueil de l’application Mes révisions : progression du DAEU B et cinq matières", "Mes révisions", "Appli de révision DAEU B · personnel"),
  ("punchline", "punchline.jpg", "Accueil du site Punchline : titre en grand sur fond bleu et pochettes d’albums", "Punchline", "Blindtests et mini-jeux musicaux · personnel"),
- ("asm-stats", "asm-stats.jpg", "Accueil de Monaco Stats : prochain match, classement, buts marqués et meilleurs buteurs", "Monaco Stats", "Statistiques de l’AS Monaco · personnel"),
 ]
 DIPLOMES = [("2019-2020","Master 2 Stratégie d’innovation et communication","ENC Nantes","Titre de manager de projets innovants"),("2018-2019","Master 1 Management de projets de communication","ENC Nantes","Titre de chargé de développement commercial et marketing"),("2017-2018","Bachelor Marketing digital et réseaux sociaux","ISEFAC Nantes","Titre de chargé de communication 360°"),("2015-2017","DUT Métiers du multimédia et de l’internet","IUT Angoulême","")]
 JOBS = [("2025-2026","Site e-commerce et stratégie digitale","Solymea","E-commerce"),("2025","Chargé de marketing","ThinkDeep AI","IA"),("2022-2023","Chargé de communication","TotalEnergies","Industrie"),("2021-2022","Responsable digital e-commerce","Intermarché","Retail"),("2019-2020","Chargé de communication","Gérontopôle / Iprade","Recherche"),("2018-2019","Site web, SEO et catalogue produit","Hospimedi / Coveto","Web")]
@@ -217,11 +217,13 @@ SEO_TITLE = {
  "punchline": "Punchline : blindtests et mini-jeux",
  "asm-stats": "Monaco Stats : les chiffres de l’AS Monaco",
  "atlas-totalenergies": "Atlas des projets TotalEnergies",
+ "bureau-3d": "Le bureau de Massimo, un portfolio en 3D",
 }
 SEO_DESC = {
  "tan": "Projet personnel : maquettes mobile d’une application TAN (Nantes) plus claire, avec choix du départ et de l’arrivée et un trajet lisible, sous Adobe XD.",
  "asm-stats": "Projet personnel : Monaco Stats, un site de statistiques sur l’AS Monaco avec fiches joueurs, matchs, xG et comparateur, mis à jour chaque jour.",
  "atlas-totalenergies": "Projet personnel : un atlas non officiel de 58 projets TotalEnergies, expliqués à partir du Document d’enregistrement universel 2025.",
+ "bureau-3d": "Projet personnel : un portfolio en 3D, un bureau sur une île flottante où chaque objet ouvre une partie de mon parcours. Blender et Three.js.",
  "appli-revision": "Projet personnel : une appli de révision pour le DAEU B, installable sur téléphone, avec 42 chapitres, des exercices corrigés et un planning.",
 }
 
@@ -291,7 +293,7 @@ def projets():
     title = "Projets en communication, marketing et web | Massimo Feltrin"
     desc = "Tous les projets de Massimo Feltrin : communication, marketing digital, sites web, identité visuelle, rédaction et projets personnels, de 2016 à 2026."
     allp = list(LIST)
-    recents = ["appli-revision","asm-stats","atlas-totalenergies","punchline","fiches-revision","coupe-na","solymea","tan","volcom","urban-revolution","lunesse","iprade","gerontobservatoire","jaufertie"]  # du plus récent au plus ancien
+    recents = ["bureau-3d","appli-revision","asm-stats","atlas-totalenergies","punchline","fiches-revision","coupe-na","solymea","tan","volcom","urban-revolution","lunesse","iprade","gerontobservatoire","jaufertie"]  # du plus récent au plus ancien
     allp.sort(key=lambda p: recents.index(p[0]))
     cards = "".join(f'<div class="pc" data-cat="{c}">{proj_card(sl, cv, al, t, sb)}</div>' for sl, cv, al, t, sb, c in allp)
     chips = "".join(f'<button type="button" class="fchip{" on" if k=="all" else ""}" data-f="{k}" aria-pressed="{"true" if k=="all" else "false"}">{t}</button>' for k, t in [("all","Tous"),("web","Sites web &amp; UX/UI"),("red","Rédaction"),("id","Identité &amp; graphisme"),("com","Communication &amp; marketing")])

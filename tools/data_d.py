@@ -70,3 +70,22 @@ for _s in ("intermarche", "totalenergies", "thinkdeep"):
     ORDER.remove(_s); A.pop(_s, None); SHORT.pop(_s, None)
 for i, s in enumerate(ORDER):
     A[s]["nxt"] = ORDER[(i+1) % len(ORDER)]
+
+A["bureau-3d"] = dict(
+ kicker="Projet personnel · portfolio en 3D", title="Le bureau de Massimo : un portfolio en 3D sur une île flottante",
+ lead="Un petit bureau posé sur une île dans les nuages. On tourne autour, et chaque objet que l’on clique ouvre une partie de mon parcours.",
+ desc="Projet personnel : un portfolio interactif en 3D, un bureau sur une île flottante où chaque objet ouvre une partie du parcours, modélisé dans Blender et affiché avec Three.js.",
+ cover=("bureau-3d.jpg","Le bureau de Massimo en 3D : une pièce meublée posée sur une île flottante, avec une cascade et des nuages"),
+ link=("https://massfr.github.io/Bureau-3d-Massimo/","Visiter le bureau"),
+ meta=[("Rôle","Modélisation 3D et développement"),("Client","Projet personnel"),("Outil","Blender, Three.js, GSAP"),("Public","Recruteurs et curieux")],
+ ctx=("Présenter mon parcours autrement",["Un CV se lit en trente secondes. Je voulais qu’on puisse aussi découvrir mon profil en se promenant : j’ai reproduit mon bureau en 3D, avec ce qui me ressemble, du maillot de l’AS Monaco à la console de jeux.","Le maillot et les fanions ouvrent la partie foot, la télé et la manette celle des jeux vidéo, le robot celle sur la tech et l’IA, la chaise la présentation. Le bouton « Mon CV » télécharge le CV en PDF."]),
+ steps=("Comment je l’ai construit",[("Modéliser la scène dans Blender","Des scripts Python construisent la pièce, les meubles et l’île dans Blender. Les lumières sont calculées à l’avance (baking) dans des textures, une version de jour et une de nuit, pour que le site reste fluide sur un téléphone."),("Animer la page avec Three.js","Le modèle est affiché avec Three.js, et les animations avec GSAP. Le robot se déplace en contournant les meubles, la cascade coule, des oiseaux et des papillons passent, et un bouton fait passer du jour à la nuit. La musique et les bruitages sont générés dans le navigateur.")]),
+ shots=[],
+ res=("Le bureau en chiffres",[("51","objets à cliquer, dont 14 qui ouvrent une partie du parcours"),("2","ambiances : de jour et de nuit, avec des lucioles")]),
+ quote=False, nxt="punchline")
+
+LIST.insert(0, ("bureau-3d","bureau-3d.jpg","Le bureau de Massimo en 3D : une pièce meublée posée sur une île flottante, avec une cascade et des nuages","Le bureau en 3D","Portfolio interactif · 2026","web"))
+ORDER.insert(0, "bureau-3d")
+SHORT["bureau-3d"] = "Le bureau en 3D : un portfolio sur une île"
+for i, s in enumerate(ORDER):
+    A[s]["nxt"] = ORDER[(i+1) % len(ORDER)]
