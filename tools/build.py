@@ -188,7 +188,7 @@ def home():
 <div class="stats"><div class="card stat"><span class="mono">Expérience</span><b>4 ans</b><span class="muted-l">Chargé de communication/marketing</span></div><div class="card stat"><span class="mono">Domaines</span><b><span class="hl">6</span></b><span class="muted-l">secteurs : e-commerce, IA, industrie, retail, recherche, web</span></div></div>
 </div></div>
 <div class="row stack-m">
-<div class="card now"><span class="mono">Actuellement</span><p class="h3"><span>Création</span><span>site</span><span>artisan</span></p>
+<div class="card now"><span class="mono">Actuellement</span><p class="h3"><span>Création</span><span>d’un</span><span>site</span><span>pour</span><span>un</span><span>artisan</span></p>
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between" class="muted-s"><span>Projet en cours</span><span>60 %</span></div><div class="progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement du projet"><i style="width:60%"></i></div></div></div>
 <div class="card findme"><span class="mono">Me trouver</span><div class="links"><a href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">LinkedIn <span class="sq" aria-hidden="true"><i></i></span></a><a href="mailto:{EMAIL}">E-mail <span class="sq" aria-hidden="true"><i></i></span></a><a href="{{P}}assets/cv/CV-Massimo-Feltrin.pdf" download="CV-Massimo-Feltrin.pdf" type="application/pdf">CV (FR) <span class="sq" aria-hidden="true"><i></i></span></a>{cv_en()}</div></div>
 </div>
