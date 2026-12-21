@@ -294,12 +294,23 @@ footer.foot a{color:var(--ink)}
   .pp-sec.two .art{font-size:16px}
   .step{padding:22px}
 }
-.next,.pp-foot,.pp-sec,.pp-head{width:100%}
+.next,.live,.pp-foot,.pp-sec,.pp-head{width:100%}
 .reel{max-width:360px;border-radius:24px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
 .stat{overflow-wrap:anywhere}
 
-.pp-link{margin-top:20px;align-self:flex-start}
+.pp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:4px}
+.pp-cta .btn{padding:17px 26px;font-size:16px}
+.pp-url{color:var(--muted)}
+.pp-cover-link{position:relative;display:block;width:100%;margin-top:10px}
+.pp-cover-link .pp-cover{margin-top:0;display:block;transition:filter .3s}
+.pp-cover-pill{position:absolute;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:#fff;color:#151515;font:500 15px/1.2 var(--sans);box-shadow:0 6px 24px rgba(0,0,0,.18);transition:transform .25s}
+.live{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(28px,3vw,44px);background:var(--night);color:#fff;border-radius:28px;transition:transform .25s}
+.live .mono{color:var(--inv-muted)}
+.live .h3{margin:10px 0 6px;display:block;font-size:clamp(28px,1.6vw + 20px,40px)}
+.live .arrow{width:64px;height:64px}
+@media (max-width:809px){.pp-cover-pill{left:12px;bottom:12px;padding:10px 14px;font-size:14px}.live{padding:24px}.live .arrow{width:52px;height:52px}.pp-cta .btn{width:100%}}
+@media (hover:hover) and (pointer:fine){.pp-cover-link:hover .pp-cover{filter:brightness(.92)}.pp-cover-link:hover .pp-cover-pill{transform:translateY(-3px)}.live:hover{transform:translateY(-2px)}.pp-cover-link:hover .sq i{animation:sq 1.2s cubic-bezier(.6,0,.3,1) infinite alternate}}
 
 /* survol (souris uniquement) : vert menthe sur tous les boutons, dans les deux thèmes */
 @media (hover:hover) and (pointer:fine){

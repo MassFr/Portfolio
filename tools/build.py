@@ -266,7 +266,15 @@ def project_page(slug):
         cards = "".join(f'<a class="dl reveal" href="{e(u)}" target="_blank" rel="noopener"><i style="background:{c}" aria-hidden="true"></i><span class="mono">{e(sub)}</span><b>{e(t)}</b><span class="go" aria-hidden="true">Ouvrir la fiche <span class="sq" aria-hidden="true"><i></i></span></span></a>' for t, sub, c, u in d["downloads"])
         sh += f'<section class="pp-sec" aria-labelledby="s3"><span class="mono">03. Les fiches à télécharger</span><h2 class="sr-only" id="s3">Les quatre fiches</h2><div class="dls">{cards}</div></section>'
     lk = d.get("link")
-    link_btn = f'<a class="btn primary pp-link" href="{e(lk[0])}" target="_blank" rel="noopener">{e(lk[1])} <span class="sq" aria-hidden="true"><i></i></span></a>' if lk else ""
+    link_btn = cover_html = live_card = ""
+    cover_img = f'<img class="pp-cover" src="{img(cov)}" alt="{e(cov_alt)}" width="1200" height="750" fetchpriority="high" decoding="async">'
+    if lk:
+        dom = lk[0].split("://", 1)[-1].rstrip("/")
+        link_btn = f'<div class="pp-cta"><a class="btn primary" href="{e(lk[0])}" target="_blank" rel="noopener">{e(lk[1])} <span class="sq" aria-hidden="true"><i></i></span></a><span class="mono pp-url">{e(dom)}</span></div>'
+        cover_html = f'<a class="pp-cover-link" href="{e(lk[0])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{cover_img}<span class="pp-cover-pill">{e(lk[1])} <span class="sq"><i></i></span></span></a>'
+        live_card = f'<a class="live reveal" href="{e(lk[0])}" target="_blank" rel="noopener"><div><span class="mono">Le projet est en ligne</span><h3 class="h3">{e(lk[1])}</h3><span class="mono live-url">{e(dom)}</span></div><span class="arrow" aria-hidden="true"><i></i></span></a>'
+    else:
+        cover_html = cover_img
     res_t, res = d["res"]
     stats = "".join(f'<div class="card rstat reveal"><b>{e(n)}</b><span class="muted-l">{e(l)}</span></div>' for n, l in res)
     quote = '<div class="card quote reveal"><p class="serif">D’abord comprendre le sujet et à qui on parle, ensuite choisir le format.</p><span class="mono">Ma méthode</span></div>' if d["quote"] else ""
@@ -277,14 +285,15 @@ def project_page(slug):
 <span class="mono">Étude de cas · {e(d["kicker"])}</span>
 <h1 class="pp-title">{e(d["title"])}</h1>
 <p class="pp-lead muted-l">{e(d["lead"])}</p>
-<img class="pp-cover" src="{img(cov)}" alt="{e(cov_alt)}" width="1200" height="750" fetchpriority="high" decoding="async">
-<div class="pp-meta card">{meta}</div>
 {link_btn}
+{cover_html}
+<div class="pp-meta card">{meta}</div>
 </header>
 <section class="pp-sec two" aria-labelledby="s1"><div><span class="mono">01. Contexte</span><h2 class="h2s" id="s1">{e(ctx_t)}</h2></div><div class="art">{"".join(f"<p>{e(x)}</p>" for x in ctx_p)}</div></section>
 <section class="pp-sec" aria-labelledby="s2"><span class="mono">02. Approche</span><h2 class="h2s" id="s2">{e(steps_t)}</h2><div class="steps n{len(steps)}">{st}</div></section>
 {sh}
 <section class="pp-sec" aria-labelledby="s4"><span class="mono">04. Résultat</span><h2 class="h2s" id="s4">{e(res_t)}</h2><div class="rstats n{len(res)}">{stats}</div>{quote}</section>
+{live_card}
 <a class="next reveal" href="{{P}}work/{nx}/"><div><span class="mono">Projet suivant</span><h3 class="h3">{e(SHORT[nx])}</h3></div><span class="arrow" aria-hidden="true"><i></i></span></a>
 <footer class="pp-foot muted-s"><span>© 2026 Massimo Feltrin</span><a href="{{H}}">← Retour à l’accueil</a></footer>
 {CONTACT}
