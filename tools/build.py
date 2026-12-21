@@ -131,10 +131,10 @@ CLAUDE_BADGES = [("Introduction to Claude Cowork","208c9ab7b84dc17aaedc713ea60fe
 CERTS = [("Badges Claude Academy","Décembre 2026 · Anthropic · cliquez sur un badge pour le vérifier"),("CS50’s Computer Science for Business","Novembre 2026 · Harvard University"),("NVIDIA Technologies Curriculum 2025","Octobre 2025 · technologies NVIDIA et applications au marketing et à l’IA."),("NVIDIA Marketing Guidelines 2025","Octobre 2025 · standards et bonnes pratiques marketing."),("Marketing Expert certifié (Google)","Mai 2024 · mesure et performance des campagnes ; cours Google Analytics avancé, fév. 2024."),("Langues","Français natif · Anglais C1 · Espagnol A2")]
 
 def proj_card(slug, cover, alt, title, sub, depth_prefix="{P}"):
-    return f'''<a class="proj reveal" href="{depth_prefix}work/{slug}/"><img class="cover" src="{img(cover)}" alt="{e(alt)}" width="1000" height="704" loading="lazy" decoding="async"><div class="meta"><div><h3>{e(title)}</h3><p class="muted-l">{e(sub)}</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>'''
+    return f'''<a class="proj reveal" href="{depth_prefix}work/{slug}/"><img class="cover" src="{img(cover)}" alt="{e(alt)}" width="1000" height="704" loading="lazy" decoding="async"><div class="meta"><div><h3>{e(title)}</h3><p class="muted-l">{e(sub)}</p></div><span class="arrow" aria-hidden="true"><i></i></span></div></a>'''
 
 CONTACT = '''<section class="contact" id="contact" aria-labelledby="t-contact"><div><span class="mono">Contact</span><h2 class="contact-title" id="t-contact">Parlons de votre <em>prochain projet ?</em></h2></div>
-<div class="right"><p class="ondark">Un poste, une mission, un sujet compliqué à expliquer : écrivez-moi, je réponds vite.</p><div class="pillmail"><span>{EMAIL}</span><a href="mailto:{EMAIL}">M’écrire</a></div><a class="li" href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">Me retrouver sur LinkedIn ↗</a></div></section>'''
+<div class="right"><p class="ondark">Un poste, une mission, un sujet compliqué à expliquer : écrivez-moi, je réponds vite.</p><div class="pillmail"><span>{EMAIL}</span><a href="mailto:{EMAIL}">M’écrire</a></div><a class="li" href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">Me retrouver sur LinkedIn <span class="sq" aria-hidden="true"><i></i></span></a></div></section>'''
 
 CV_EN_FILE = "assets/cv/CV-Massimo-Feltrin-EN.pdf"
 
@@ -142,7 +142,7 @@ def cv_en():
     """Bouton CV (EN) : affiché seulement si le PDF est présent dans assets/cv/."""
     if not (ROOT / CV_EN_FILE).exists():
         return ""
-    return '<a href="{P}' + CV_EN_FILE + '" download="CV-Massimo-Feltrin-EN.pdf" type="application/pdf">CV (EN) <span aria-hidden="true">↗</span></a>'
+    return '<a href="{P}' + CV_EN_FILE + '" download="CV-Massimo-Feltrin-EN.pdf" type="application/pdf">CV (EN) <span class="sq" aria-hidden="true"><i></i></span></a>'
 
 def home():
     title = "Massimo Feltrin, chargé de communication et marketing"
@@ -157,10 +157,10 @@ def home():
     for r in range(3):
         for c in range(4):
             cards += f'<rect x="{66+c*66}" y="{70+r*66}" width="52" height="52" rx="10" opacity="{0.35 if (r+c)%2==0 else 0.9}"/>'
-    cards += '''</g></svg><div class="meta"><div><h3>Voir tous mes projets</h3></div><span class="arrow" aria-hidden="true">↗</span></div></a>'''
+    cards += '''</g></svg><div class="meta"><div><h3>Voir tous mes projets</h3></div><span class="arrow" aria-hidden="true"><i></i></span></div></a>'''
     dips = "".join(f'<div class="card dip"><span class="mono">{w}</span><h3 class="dip-t">{e(t)}</h3><span class="muted-s">{e(o)}</span>' + (f'<span class="muted-s dip-n">{e(n)}</span>' if n else "") + '</div>' for w, t, o, n in DIPLOMES)
     jobs = "".join(f'<div class="job"><span class="mono when">{w}</span><div class="what"><span class="ttl">{e(t)}</span><span class="muted-s">{e(o)}</span></div><span class="mono tag">{e(g)}</span></div>' for w,t,o,g in JOBS)
-    badges = "".join(f'<a href="https://academy.claude.com/verify/{i}" target="_blank" rel="noopener">{e(n)} <span aria-hidden="true">↗</span></a>' for n, i in CLAUDE_BADGES)
+    badges = "".join(f'<a href="https://academy.claude.com/verify/{i}" target="_blank" rel="noopener">{e(n)} <span class="sq" aria-hidden="true"><i></i></span></a>' for n, i in CLAUDE_BADGES)
     certs = "".join(f'<div class="cert reveal"><div><span class="ttl">{e(t)}</span><span class="muted-s">{e(d)}</span></div><span class="btn-txt" aria-hidden="true">→</span></div>' if t != "Badges Claude Academy" else f'<div class="cert cert-badges reveal"><div><span class="ttl">{e(t)}</span><span class="muted-s">{e(d)}</span><div class="badges">{badges}</div></div></div>' for t,d in CERTS)
     s += f'''<main id="contenu">
 <section class="hero" aria-label="Présentation">
@@ -183,7 +183,7 @@ def home():
 <div class="row stack-m">
 <div class="card now"><span class="mono">Actuellement</span><p class="h3"><span>À</span><span>la</span><span>recherche</span><span>d’un</span><span>nouveau</span><span>projet</span></p>
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between" class="muted-s"><span>Recherche en cours</span><span>5 %</span></div><div class="progress" role="progressbar" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement du projet"><i></i></div></div></div>
-<div class="card findme"><span class="mono">Me trouver</span><div class="links"><a href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:{EMAIL}">E-mail <span aria-hidden="true">↗</span></a><a href="{{P}}assets/cv/CV-Massimo-Feltrin.pdf" download="CV-Massimo-Feltrin.pdf" type="application/pdf">CV (FR) <span aria-hidden="true">↗</span></a>{cv_en()}</div></div>
+<div class="card findme"><span class="mono">Me trouver</span><div class="links"><a href="https://www.linkedin.com/in/massimo-feltrin" target="_blank" rel="noopener me">LinkedIn <span class="sq" aria-hidden="true"><i></i></span></a><a href="mailto:{EMAIL}">E-mail <span class="sq" aria-hidden="true"><i></i></span></a><a href="{{P}}assets/cv/CV-Massimo-Feltrin.pdf" download="CV-Massimo-Feltrin.pdf" type="application/pdf">CV (FR) <span class="sq" aria-hidden="true"><i></i></span></a>{cv_en()}</div></div>
 </div>
 <div class="card tools"><h2 class="mono">Outils &amp; compétences</h2>{marquee(["Communication digitale","Marketing digital","SEO","Google Analytics","LinkedIn Campaigns","Mailchimp","UX/UI","Shopify"],False,36)}{marquee(["WordPress","Premiere Pro","Photoshop","Illustrator","Agents IA","n8n","Zapier","Claude"],True,30)}</div>
 </section>
@@ -256,10 +256,10 @@ def project_page(slug):
         vurl, vlabel = d["video"]
         sh += f'<section class="pp-sec" aria-labelledby="s3v"><span class="mono">Reel Instagram</span><h2 class="sr-only" id="s3v">{e(vlabel)}</h2><div class="reel reveal"><video controls preload="none" playsinline aria-label="{e(vlabel)}" src="{e(vurl)}"></video></div></section>'
     if d.get("downloads"):
-        cards = "".join(f'<a class="dl reveal" href="{e(u)}" target="_blank" rel="noopener"><i style="background:{c}" aria-hidden="true"></i><span class="mono">{e(sub)}</span><b>{e(t)}</b><span class="go" aria-hidden="true">Ouvrir la fiche ↗</span></a>' for t, sub, c, u in d["downloads"])
+        cards = "".join(f'<a class="dl reveal" href="{e(u)}" target="_blank" rel="noopener"><i style="background:{c}" aria-hidden="true"></i><span class="mono">{e(sub)}</span><b>{e(t)}</b><span class="go" aria-hidden="true">Ouvrir la fiche <span class="sq" aria-hidden="true"><i></i></span></span></a>' for t, sub, c, u in d["downloads"])
         sh += f'<section class="pp-sec" aria-labelledby="s3"><span class="mono">03. Les fiches à télécharger</span><h2 class="sr-only" id="s3">Les quatre fiches</h2><div class="dls">{cards}</div></section>'
     lk = d.get("link")
-    link_btn = f'<a class="btn primary pp-link" href="{e(lk[0])}" target="_blank" rel="noopener">{e(lk[1])} ↗</a>' if lk else ""
+    link_btn = f'<a class="btn primary pp-link" href="{e(lk[0])}" target="_blank" rel="noopener">{e(lk[1])} <span class="sq" aria-hidden="true"><i></i></span></a>' if lk else ""
     res_t, res = d["res"]
     stats = "".join(f'<div class="card rstat reveal"><b>{e(n)}</b><span class="muted-l">{e(l)}</span></div>' for n, l in res)
     quote = '<div class="card quote reveal"><p class="serif">D’abord comprendre le sujet et à qui on parle, ensuite choisir le format.</p><span class="mono">Ma méthode</span></div>' if d["quote"] else ""
@@ -278,7 +278,7 @@ def project_page(slug):
 <section class="pp-sec" aria-labelledby="s2"><span class="mono">02. Approche</span><h2 class="h2s" id="s2">{e(steps_t)}</h2><div class="steps n{len(steps)}">{st}</div></section>
 {sh}
 <section class="pp-sec" aria-labelledby="s4"><span class="mono">04. Résultat</span><h2 class="h2s" id="s4">{e(res_t)}</h2><div class="rstats n{len(res)}">{stats}</div>{quote}</section>
-<a class="next reveal" href="{{P}}work/{nx}/"><div><span class="mono">Projet suivant</span><h3 class="h3">{e(SHORT[nx])}</h3></div><span class="arrow" aria-hidden="true">→</span></a>
+<a class="next reveal" href="{{P}}work/{nx}/"><div><span class="mono">Projet suivant</span><h3 class="h3">{e(SHORT[nx])}</h3></div><span class="arrow" aria-hidden="true"><i></i></span></a>
 <footer class="pp-foot muted-s"><span>© 2026 Massimo Feltrin</span><a href="{{H}}">← Retour à l’accueil</a></footer>
 {CONTACT}
 </main>
